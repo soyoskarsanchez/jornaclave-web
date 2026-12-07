@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manual de uso · JornaClave</title>
-<meta name="description" content="Manual de uso de JornaClave, app de registro electrónico de jornada.">
+<meta name="description" content="Manual de uso de JornaClave, aplicación de registro electrónico de jornada sin internet obligatorio.">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -17,13 +17,22 @@ header{background:var(--navy)}header .w{max-width:860px;margin:0 auto;padding:0 
 nav a{color:#C9D3DA;text-decoration:none;font-size:14px;margin-left:16px}nav a:hover{color:#fff}
 main{max-width:860px;margin:28px auto;padding:0 20px}
 article{background:#fff;border-radius:20px;padding:34px 30px;border:1px solid var(--borde)}
-h1{font-size:32px;line-height:1.2;margin:0 0 10px}h2{font-size:21px;margin:30px 0 8px}h3{font-size:17px;margin:20px 0 4px}
-p,li{font-size:16px}ul,ol{padding-left:22px}li{margin:4px 0}
-blockquote{margin:16px 0;background:#E6F7EC;border-left:4px solid var(--verde);border-radius:10px;padding:10px 16px;color:#14532d}blockquote p{margin:4px 0}
-.acciones{margin-top:26px}.btn{display:inline-block;background:linear-gradient(135deg,#28C252,#0A8447);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none;border:0;font-size:15px;cursor:pointer;font-family:inherit}
+h1{font-size:32px;line-height:1.2;margin:0 0 10px}h2{font-size:21px;margin:32px 0 10px;padding-top:10px;border-top:1px solid var(--borde)}h3{font-size:17px;margin:18px 0 6px}
+p,li{font-size:16px}ul,ol{padding-left:22px}li{margin:5px 0}
+code{background:#EEF3EF;padding:2px 6px;border-radius:6px;font-size:14px;color:#0A5C32}
+blockquote{margin:16px 0;background:#E6F7EC;border-left:4px solid var(--verde);border-radius:10px;padding:12px 16px;color:#14532d}blockquote p{margin:4px 0}
+.indice{background:#F8FAF8;border:1px solid var(--borde);border-radius:14px;padding:16px 20px;margin:20px 0 24px}
+.indice strong{display:block;margin-bottom:8px;font-size:15px;color:var(--navy)}
+.indice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px;list-style:none;padding:0;margin:0}
+.indice-grid a{text-decoration:none;font-size:14px;font-weight:500}.indice-grid a:hover{text-decoration:underline}
+.tabla-wrap{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--borde);padding:8px 10px;text-align:left}
+th{background:#F1F6F3;color:var(--navy);font-weight:700}
+.acciones{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-block;background:linear-gradient(135deg,#28C252,#0A8447);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none;border:0;font-size:15px;cursor:pointer;font-family:inherit}
 footer{max-width:860px;margin:0 auto 40px;padding:0 20px;color:var(--gris);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--gris)}
 @media(max-width:600px){nav{display:none}article{padding:24px 18px}h1{font-size:26px}}
-@media print{header,footer,.acciones{display:none}body{background:#fff}main{margin:0}article{border:0;padding:0}a{color:inherit;text-decoration:none}h2{break-after:avoid}}
+@media print{header,footer,.acciones,.indice{display:none}body{background:#fff}main{margin:0}article{border:0;padding:0}a{color:inherit;text-decoration:none}h2{break-after:avoid}}
 </style>
 </head>
 <body>
@@ -31,93 +40,200 @@ footer{max-width:860px;margin:0 auto 40px;padding:0 20px;color:var(--gris);font-
 <nav><a href="index.html">Inicio</a><a href="manual.html">Manual</a><a href="soporte.html">Soporte</a><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a></nav></div></header>
 <main><article>
 <h1>Manual de uso de JornaClave</h1>
-<p>Guía paso a paso para dueños, encargados y empleados. Para guardarla en PDF, usa el botón <strong>Imprimir o guardar en PDF</strong> al final de la página.</p>
+<p>Guía práctica para dueños, encargados y trabajadores. Para conservar una copia impresa o en PDF, usa el botón <strong>Imprimir o guardar en PDF</strong> al final de la página.</p>
 <blockquote>
-<p>JornaClave te ayuda a llevar tu registro electrónico de jornada. No es asesoría legal ni contable: confirma con tu contador o abogado cómo aplica la ley a tu negocio.</p>
+<p>JornaClave te ayuda a llevar tu registro electrónico de jornada. No es asesoría legal ni contable: confirma con tu contador o abogado cómo aplica la ley en tu país o negocio.</p>
 </blockquote>
-<h2>1. Cómo funciona JornaClave</h2>
-<p>JornaClave tiene tres modos. Cada celular o tableta se configura en uno solo:
-- <strong>Supervisor:</strong> el dueño o encargado. Da de alta al personal, recibe los registros y saca los reportes. Es el único que paga plan.
-- <strong>Checador fijo:</strong> un celular o tableta en la entrada del negocio, donde todos checan con su nombre y PIN o con su gafete.
-- <strong>Empleado:</strong> el celular del trabajador, para quien trabaja fuera del negocio (en campo). Usarlo es <strong>voluntario</strong>; quien no quiera, checa en el checador del negocio.</p>
-<p>Toda la información se guarda en los dispositivos del negocio. No se necesita internet para checar.</p>
-<h2>2. Configurar el Supervisor</h2>
-<ol>
-<li>Instala JornaClave y elige <strong>Supervisor</strong>.</li>
-<li>Escribe los datos del negocio: nombre, dirección y nombre del responsable.</li>
-<li>Crea tu <strong>PIN de 6 dígitos</strong>. Lo pedirá cada vez que entres.</li>
-<li>Guarda tu <strong>código de recuperación</strong> (CHK-…). Sirve para cambiar tu PIN si lo olvidas y para abrir tus respaldos. Guárdalo fuera del celular (por ejemplo, en una foto en tu correo o impreso).</li>
-<li>En <strong>Lugares de trabajo</strong>, toca <strong>"Usar mi ubicación actual"</strong> estando en tu negocio, o pega las coordenadas de Google Maps.</li>
-<li>Revisa <strong>Configuración</strong>: horario general, turnos, tolerancia para retardos, tiempo de comida, días festivos y logo del negocio.</li>
-</ol>
-<h2>3. Dar de alta a tu personal</h2>
-<ol>
-<li>Entra a <strong>Empleados → Nuevo empleado</strong>.</li>
-<li>Escribe nombre, puesto y modalidad: <strong>Fijo</strong> (checa en el negocio), <strong>Campo</strong> (checa desde su celular) o <strong>Ambos</strong>.</li>
-<li>Asígnale un <strong>PIN de 4 dígitos</strong> y su horario.</li>
-<li>Desde la ficha del empleado puedes:
-   - <strong>Imprimir su gafete</strong> con código QR (tamaño credencial, cabe en una mica).
-   - <strong>Generar el convenio</strong> de uso del registro electrónico para firmarlo.
-   - <strong>Generar el aviso de privacidad</strong> con su nombre para que firme de recibido.
-   - Marcar la fecha en que firmó el convenio y recibió el aviso.</li>
-</ol>
-<h2>4. Preparar el checador fijo</h2>
-<ol>
-<li>En el celular o tableta del negocio, instala JornaClave y elige <strong>Checador fijo</strong>.</li>
-<li>En el Supervisor, abre <strong>Checadores fijos</strong> y sigue las instrucciones de vinculación que muestra tu versión. Si solicita un archivo de vinculación, expórtalo e impórtalo en el checador junto con la clave temporal.</li>
-<li>Activa <strong>"Bloquear pantalla en JornaClave"</strong> para que nadie salga de la app.</li>
-<li>Si tu negocio es pequeño, también puedes usar tu propio celular como checador con <strong>"Abrir checador"</strong>.</li>
-</ol>
-<h2>5. Cómo checar en el checador fijo</h2>
-<ol>
-<li>Primero toca el botón: <strong>ENTRADA</strong>, <strong>SALIDA</strong>, <strong>SALGO A COMER</strong> o <strong>REGRESO DE COMER</strong>.</li>
-<li>Después búscate en la lista y escribe tu PIN, o muestra el QR de tu gafete.</li>
-<li>Espera la confirmación en pantalla.</li>
-</ol>
-<p>Si alguien toca un botón que no corresponde (por ejemplo, ENTRADA dos veces), la app le pregunta si quiso registrar otra cosa.</p>
-<h2>6. Empleados que checan desde su celular</h2>
-<ol>
-<li>El empleado instala JornaClave y elige <strong>Empleado</strong>.</li>
-<li>El supervisor abre la ficha del empleado → <strong>Vincular celular</strong> y el empleado escanea el QR.</li>
-<li>Para checar, el empleado toca el botón que corresponda. La app toma la ubicación solo en ese momento (y la foto, si el negocio la pide).</li>
-<li>Al final del período, el empleado entra a <strong>Mis horas y enviar período</strong> y comparte su archivo con el supervisor por WhatsApp, correo o Drive.</li>
-</ol>
-<h2>7. Recibir los registros</h2><p>Durante la transición de marca, los dispositivos con versiones anteriores pueden seguir mostrando ChecaYa y generar archivos <code>.checaya</code>. Usa los formatos admitidos por tu versión y conserva tus respaldos originales.</p>
+
+<div class="indice" aria-label="Índice del manual">
+  <strong>Contenido del manual</strong>
+  <ol class="indice-grid">
+    <li><a href="#introduccion">1. Introducción y modos</a></li>
+    <li><a href="#configuracion">2. Configuración inicial</a></li>
+    <li><a href="#empleados">3. Empleados</a></li>
+    <li><a href="#supervisor">4. Modo Supervisor</a></li>
+    <li><a href="#checador">5. Checador fijo y kiosco</a></li>
+    <li><a href="#empleado">6. Modo Empleado</a></li>
+    <li><a href="#vinculacion">7. Vinculación y transferencia</a></li>
+    <li><a href="#importacion">8. Importación y exportación</a></li>
+    <li><a href="#respaldos">9. Respaldos y recuperación</a></li>
+    <li><a href="#reportes">10. Reportes</a></li>
+    <li><a href="#verificador">11. Verificador SHA-256</a></li>
+    <li><a href="#perfiles">12. Perfiles regionales</a></li>
+    <li><a href="#planes">13. Planes y suscripciones</a></li>
+    <li><a href="#seguridad">14. Seguridad y privacidad</a></li>
+    <li><a href="#problemas">15. Solución de problemas</a></li>
+    <li><a href="#contacto">16. Contacto</a></li>
+  </ol>
+</div>
+
+<h2 id="introduccion">1. Introducción y los 3 modos</h2>
+<p>JornaClave permite registrar entradas, salidas y tiempos de comida en celulares o tabletas Android compatibles, sin requerir conexión permanente a internet ni bases de datos en servidores externos.</p>
+<p>Cada dispositivo se configura en un único modo de operación:</p>
 <ul>
-<li>Cuando te llegue un archivo de JornaClave por WhatsApp o correo, <strong>tócalo y elige abrirlo con la aplicación instalada, si el sistema ofrece esa opción</strong>. La app lo verifica y lo agrega.</li>
-<li>También puedes usar <strong>Importar registros</strong> y elegir el archivo.</li>
-<li>Si cambias la configuración (horarios, comida, lugares, personal), la app te recuerda <strong>actualizar checadores y celulares</strong>. Comparte el archivo de actualización o muestra el QR.</li>
+  <li><strong>Supervisor:</strong> para el dueño o encargado. Administra negocio, personal, checadores, incidencias, respaldos y reportes. Es el único modo sujeto a suscripción.</li>
+  <li><strong>Checador fijo:</strong> convierte una tableta o celular en kiosco en la entrada del negocio para que el personal registre su jornada con PIN o gafete QR.</li>
+  <li><strong>Empleado:</strong> para el celular personal del trabajador (uso voluntario, útil fuera de las instalaciones). Quien no desee usar su celular puede checar en el checador fijo del negocio.</li>
 </ul>
-<h2>8. Correcciones, retardos e incidencias</h2>
+
+<h2 id="configuracion">2. Configuración inicial</h2>
+<ol>
+  <li>Abre JornaClave y elige <strong>Supervisor</strong> (o toca <strong>Tengo un respaldo</strong> si estás cambiando de dispositivo).</li>
+  <li>Captura nombre del negocio, responsable, domicilio y, cuando corresponda al perfil regional, identificador fiscal.</li>
+  <li>Crea tu <strong>PIN de supervisor de 6 dígitos</strong>.</li>
+  <li>Guarda fuera del celular tu <strong>código de recuperación</strong> (<code>CHK-…</code>) para restablecer el PIN o abrir respaldos creados mientras ese código esté vigente.</li>
+  <li>Selecciona tu <strong>perfil regional</strong> (México o Internacional) y ajusta la jornada semanal de referencia.</li>
+  <li>En <strong>Configuración</strong> personaliza turnos, tolerancia de retardo, tiempo de comida, políticas de foto y GPS, días festivos, logotipo y <strong>Lugares de trabajo</strong> (usando <strong>Usar mi ubicación actual</strong> o coordenadas).</li>
+</ol>
+
+<h2 id="empleados">3. Empleados</h2>
+<ol>
+  <li>Entra a <strong>Empleados → Nuevo empleado</strong> y captura nombre, puesto y un <strong>PIN de 4 dígitos</strong>.</li>
+  <li>Elige la modalidad de checada: <strong>Fijo</strong> (solo kiosco), <strong>Campo</strong> (solo celular personal) o <strong>Ambos</strong>.</li>
+  <li>Asigna el horario aplicable (horario general, turno fijo, personalizado o rotativo) y confirma el alta.</li>
+  <li>Desde la ficha del empleado puedes editar datos, consultar registros, marcar baja o reactivación (conservando todo su historial), <strong>imprimir su gafete QR</strong>, vincular su celular o generar documentos informativos cuando aplique.</li>
+</ol>
+
+<h2 id="supervisor">4. Modo Supervisor</h2>
+<p>Desde el panel principal del Supervisor accedes a las operaciones diarias:</p>
 <ul>
-<li>Entra a <strong>Registros y envíos</strong>, elige el período y abre al empleado.</li>
-<li><strong>Agregar corrección:</strong> si alguien olvidó checar. Siempre pide un motivo y queda visible junto al registro original; nunca se borra nada.</li>
-<li><strong>Justificar retardo</strong>, <strong>Cambiar turno</strong> del día y clasificar <strong>días sin registro</strong> (falta, permiso, incapacidad, vacaciones, descanso).</li>
-<li><strong>Registrar por un empleado:</strong> solo para casos excepcionales; queda marcado.</li>
+  <li><strong>Empleados:</strong> altas, ediciones, bajas, gafetes QR y vinculación de celulares.</li>
+  <li><strong>Checadores fijos:</strong> alta de kioscos, vinculación cifrada, actualización de datos, desvinculación y reactivación.</li>
+  <li><strong>Registros y envíos:</strong> importación de archivos, consulta consolidada, <strong>Agregar corrección</strong> (con motivo visible y sin alterar ni borrar las checadas originales), <strong>Justificar retardo</strong> y <strong>Cambiar turno</strong>.</li>
+  <li><strong>Incidencias:</strong> clasificación de días sin checada (falta, permiso, incapacidad, vacaciones, descanso).</li>
+  <li><strong>Registrar por un empleado</strong> (uso excepcional con marca visible) y <strong>Abrir checador</strong>.</li>
+  <li><strong>Reportes</strong>, <strong>Configuración</strong> y <strong>Ajustes</strong> (Mi plan, Respaldo y código de recuperación).</li>
 </ul>
-<h2>9. Reportes y paquete para inspección</h2>
+
+<h2 id="checador">5. Checador fijo y modo kiosco</h2>
+<ol>
+  <li>En el dispositivo que estará en la entrada, elige <strong>Checador fijo</strong> e impórtale su archivo de vinculación junto con la clave temporal generada en el Supervisor (o usa el método QR compatible).</li>
+  <li>Para checar sin internet, el trabajador selecciona <strong>ENTRADA</strong>, <strong>SALIDA</strong>, <strong>SALGO A COMER</strong> o <strong>REGRESO DE COMER</strong>, busca su nombre e ingresa su PIN de 4 dígitos o muestra su gafete QR.</li>
+  <li>Cada checada queda encadenada y firmada criptográficamente en el kiosco.</li>
+  <li>Desde las opciones del kiosco (con PIN de supervisor) se pueden consultar acciones administrativas, exportar registros o activar el bloqueo de pantalla en JornaClave en Android compatible.</li>
+</ol>
+
+<h2 id="empleado">6. Modo Empleado</h2>
+<ol>
+  <li>El trabajador instala JornaClave y selecciona <strong>Empleado</strong>.</li>
+  <li>En el Supervisor, abre la ficha del empleado → <strong>Vincular celular</strong> y muestra el código QR para que el empleado lo escanee.</li>
+  <li>Al checar su jornada, la app toma la ubicación (y fotografía, si el negocio lo requiere) únicamente en el instante del registro, sin rastreo continuo.</li>
+  <li>Desde <strong>Mis horas y enviar período</strong> el empleado revisa sus horas del período y exporta su archivo para compartirlo al Supervisor.</li>
+</ol>
+
+<h2 id="vinculacion">7. Vinculación y transferencia entre dispositivos</h2>
 <ul>
-<li>En <strong>Reportes</strong> elige el período (semana, mes, rango) y genera el <strong>PDF</strong> o el <strong>Excel</strong>.</li>
-<li><strong>Exportar para inspección</strong> crea un archivo ZIP con los reportes, los archivos originales firmados y los listados en CSV.</li>
-<li>Puedes enviarlos por correo, compartirlos o <strong>guardarlos en Descargas</strong>.</li>
+  <li><strong>Checadores fijos mediante archivo cifrado:</strong> en <strong>Checadores fijos</strong> exporta el archivo de vinculación <code>.jornaclave</code>; la app muestra una <strong>clave temporal con vigencia de 7 días</strong> para descifrarlo al vincular el checador.</li>
+  <li><strong>Condiciones de reutilización:</strong> la credencial interna incluida en el archivo es de un solo uso por enlace inicial; si usas <strong>Regenerar token de vinculación</strong> o reemplazas el equipo, la credencial y el QR anteriores quedan invalidados y deberás exportar un archivo nuevo.</li>
+  <li><strong>Actualización de datos:</strong> si modificas empleados, horarios, comida o lugares de trabajo, usa <strong>Actualizar checadores y celulares</strong> para compartir el archivo <code>.jornaclave</code>, código o QR de actualización.</li>
+  <li><strong>Envío y recepción de registros:</strong> tanto el Checador fijo como el modo Empleado exportan su paquete de registros para enviarlo por WhatsApp, correo, Drive o almacenamiento local. Al recibirlo en el Supervisor, puedes importarlo desde <strong>Importar registros</strong> o abrirlo con JornaClave si tu dispositivo ofrece esa opción.</li>
 </ul>
-<h2>10. Respaldos</h2>
+
+<h2 id="importacion">8. Importación y exportación</h2>
+<p>Los nuevos archivos de transferencia generados por JornaClave utilizan la extensión <code>.jornaclave</code> (registros, respaldos cifrados, vinculación de checadores y actualizaciones de configuración).</p>
 <ul>
-<li>En <strong>Ajustes → Respaldo</strong>, toca <strong>Crear respaldo ahora</strong> y guárdalo en Drive, en tu correo o en Descargas.</li>
-<li>La app te recuerda hacerlo cada semana. Sin respaldo, si pierdes el celular pierdes tu historial.</li>
-<li>Para pasar todo a un celular nuevo: instala JornaClave, toca <strong>Tengo un respaldo</strong>, elige el archivo y escribe tu PIN o tu código de recuperación.</li>
+  <li><strong>Retrocompatibilidad:</strong> JornaClave conserva compatibilidad al importar, descifrar y verificar archivos históricos <code>.checaya</code> en los flujos aplicables.</li>
+  <li><strong>Validación técnica:</strong> la extensión por sí sola no garantiza autenticidad; JornaClave verifica firmas, cadenas criptográficas y negocio de origen, detecta registros repetidos automáticamente para evitar duplicados y rechaza o marca con alerta archivos manipulados o inválidos.</li>
+  <li><strong>Recomendación de actualización:</strong> las versiones antiguas de ChecaYa pueden presentar limitaciones para reconocer o verificar archivos <code>.jornaclave</code>; mantén actualizados todos los dispositivos de tu negocio en JornaClave.</li>
 </ul>
-<h2>11. Si olvidas tu PIN</h2>
-<p>En la pantalla del PIN toca <strong>Olvidé mi PIN</strong> y usa una de estas opciones:
-1. El bloqueo de tu celular (huella, rostro, patrón o PIN de Android).
-2. Tu código de recuperación (CHK-…).
-3. <strong>Pedir ayuda:</strong> envía la solicitud por correo desde la app. Después de verificar tu identidad con el contacto registrado, te enviaremos un código de rescate que sirve una sola vez y vence en 24 horas.</p>
-<h2>12. Tu plan</h2>
-<p>En <strong>Ajustes → Mi plan</strong> ves tu plan, cuántos empleados y checadores tienes y hasta cuándo está cubierto. Si el plan vence, tus empleados siguen checando y tú puedes consultar y exportar todo; solo se bloquean algunas funciones de administración hasta renovar.</p>
-<h2>13. ¿Necesitas ayuda?</h2>
-<p>Visita la página de <a href="soporte.html">Soporte</a> o escríbenos en <a href="https://www.facebook.com/JornaClave" target="_blank" rel="noopener">Facebook</a>.</p>
+
+<h2 id="respaldos">9. Respaldos y recuperación</h2>
+<ol>
+  <li>En <strong>Ajustes → Respaldo</strong> toca <strong>Crear respaldo ahora</strong> para cifrar tu negocio completo en un archivo <code>JornaClave_Respaldo_….jornaclave</code> (llaves criptográficas, negocio, empleados, checadores, historial y fotos).</li>
+  <li>Guárdalo en Drive, correo o Descargas y conserva tanto tu <strong>PIN de 6 dígitos</strong> como tu código <code>CHK-…</code>; sin credenciales válidas el respaldo cifrado no puede abrirse.</li>
+  <li>En un celular nuevo, toca <strong>Tengo un respaldo</strong>, selecciona un respaldo <code>.jornaclave</code> (o un respaldo histórico <code>.checaya</code>) e ingresa tu PIN de 6 dígitos o tu código <code>CHK-…</code>. Si el respaldo fue creado antes de generar tu código de recuperación actual (o antes de regenerarlo), debes abrirlo con el PIN de 6 dígitos que tenía el negocio al crearlo.</li>
+  <li>Confirmar la restauración reemplaza los datos previos del dispositivo actual. Si olvidaste tu PIN en un equipo ya configurado, toca <strong>Olvidé mi PIN</strong> para restablecerlo mediante el bloqueo biométrico/PIN de tu teléfono, tu código <code>CHK-…</code> vigente o solicitando ayuda por correo.</li>
+</ol>
+
+<h2 id="reportes">10. Reportes</h2>
+<ul>
+  <li>En <strong>Reportes</strong> selecciona el período (semana actual, anterior, mes, rango de meses o rango libre) y si deseas incluir a todo el personal o a un empleado específico.</li>
+  <li>Genera <strong>PDF general</strong>, <strong>PDF individual</strong>, <strong>Excel (.xlsx)</strong> con hojas de resumen y detalle, y <strong>Hoja semanal para firma (PDF)</strong>.</li>
+  <li>Los reportes resumen horas trabajadas, horas ordinarias, horas extra, retardos, comida excedida, registros por supervisor e incidencias del período.</li>
+  <li>En el perfil aplicable, <strong>Exportar para inspección (.zip)</strong> genera un paquete comprimido con PDF, Excel, listados <strong>CSV</strong> de registros y documentación, y una carpeta que conserva los archivos originales importados (tanto <code>.checaya</code> históricos como <code>.jornaclave</code> nuevos).</li>
+</ul>
+
+<h2 id="verificador">11. Verificador</h2>
+<p>En <strong>Reportes → Verificador</strong> puedes validar documentos o archivos:</p>
+<ul>
+  <li>Carga un archivo <code>.jornaclave</code>, <code>.checaya</code>, <strong>Excel (.xlsx)</strong>, <strong>CSV</strong> o <strong>PDF</strong>, o pega manualmente el código <strong>SHA-256</strong> de 64 caracteres impreso en el reporte.</li>
+  <li>En archivos <code>.jornaclave</code> y <code>.checaya</code> se verifican las firmas Ed25519 y el hash total de los registros contra el dispositivo vinculado.</li>
+  <li>En <strong>Excel, PDF y CSV</strong>, el verificador busca dentro del archivo un código SHA-256 legible para contrastarlo con los reportes y registros del Supervisor. Si un CSV de registros o un PDF con texto comprimido no contiene dicho código legible, verifícalo pegando el código de 64 caracteres del reporte o cargando los archivos originales <code>.jornaclave</code> o <code>.checaya</code>.</li>
+  <li>La verificación criptográfica confirma la integridad técnica de los registros dentro de la app, pero no sustituye una auditoría ni asesoría legal.</li>
+</ul>
+
+<h2 id="perfiles">12. Perfiles regionales</h2>
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Aspecto</th><th>Perfil México (configuración de referencia)</th><th>Perfil Internacional (configuración de referencia)</th></tr></thead>
+  <tbody>
+    <tr><td>Jornada semanal de referencia</td><td>48 h predeterminadas.</td><td>40 h predeterminadas, ajustable (ej. 44 h).</td></tr>
+    <tr><td>Horas extraordinarias</td><td>Clasificación doble y triple según configuración de referencia.</td><td>Horas extraordinarias generales sin categorías dobles/triples.</td></tr>
+    <tr><td>Días festivos</td><td>Festivos de referencia + personalizados.</td><td>Lista inicial vacía para configurar festivos propios.</td></tr>
+    <tr><td>Documentación y fiscal</td><td>RFC, convenio, constancia de procedimiento y aviso laboral.</td><td>Omite RFC y documentos exclusivos de México.</td></tr>
+    <tr><td>Reportes</td><td>PDF, Excel, hoja semanal y paquete de inspección completo.</td><td>PDF general/individual, Excel (20 col.) y hoja semanal sin campos MX.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Los perfiles regionales son configuraciones de referencia de la aplicación y no garantizan cumplimiento jurídico automático en ningún país.</p>
+
+<h2 id="planes">13. Planes y suscripciones</h2>
+<p>El catálogo comercial previsto contempla <strong>8 planes</strong> mensuales y anuales. Las compras y suscripciones mediante <strong>Google Play</strong> todavía <strong>no están habilitadas</strong> en esta versión; al habilitarse, las condiciones previstas serán:</p>
+<ul>
+  <li><strong>Prueba comercial prevista:</strong> <strong>15 días</strong> gratuitos para clientes nuevos elegibles en Google Play.</li>
+  <li><strong>Promoción de lanzamiento anual prevista:</strong> <strong>50% de descuento durante la primera anualidad</strong> para clientes elegibles, con vigencia prevista hasta el <strong>31 de mayo de 2027</strong> y renovaciones posteriores a <strong>precio regular</strong>.</li>
+  <li><strong>Disponibilidad y elegibilidad:</strong> todas las suscripciones, precios localizados por país, pruebas y promociones estarán sujetos a las condiciones vigentes de Google Play al momento de habilitarse.</li>
+</ul>
+<div class="tabla-wrap">
+<table>
+  <thead><tr><th>Plan</th><th>Empleados</th><th>Checadores</th><th>Mensual MXN</th><th>Anual regular MXN</th><th>1.er año promo 50%</th></tr></thead>
+  <tbody>
+    <tr><td>Plan Micro</td><td>5</td><td>1</td><td>$75</td><td>$750</td><td>$375</td></tr>
+    <tr><td>Plan 10</td><td>10</td><td>1</td><td>$99</td><td>$990</td><td>$495</td></tr>
+    <tr><td>Plan 20</td><td>20</td><td>2</td><td>$149</td><td>$1,490</td><td>$745</td></tr>
+    <tr><td>Plan 50</td><td>50</td><td>5</td><td>$299</td><td>$2,990</td><td>$1,495</td></tr>
+    <tr><td>Plan 100</td><td>100</td><td>10</td><td>$499</td><td>$4,990</td><td>$2,495</td></tr>
+    <tr><td>Plan 300</td><td>300</td><td>30</td><td>$1,199</td><td>$11,990</td><td>$5,995</td></tr>
+    <tr><td>Plan 500</td><td>500</td><td>50</td><td>$1,799</td><td>$17,990</td><td>$8,995</td></tr>
+    <tr><td>Plan 1000</td><td>1,000</td><td>100</td><td>$2,999</td><td>$29,990</td><td>$14,995</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="nota">Precios de referencia en pesos mexicanos (MXN), IVA incluido. En otros países Google Play mostrará los precios localizados en su moneda.</p>
+<ul>
+  <li><strong>Si un plan vence (modo solo lectura):</strong> no se borran empleados, checadores ni registros; los kioscos vinculados siguen checando y el Supervisor mantiene consulta, importación, Verificador y reportes <strong>PDF</strong> (y paquete de inspección cuando aplica). Quedan bloqueadas nuevas altas o reactivaciones de empleados y checadores, vinculación o cambio de celulares, incidencias y exportación a <strong>Excel (.xlsx)</strong> hasta renovar.</li>
+  <li><strong>Si superas la capacidad contratada:</strong> al cambiar a un plan de menor capacidad, se conservan todos los empleados, checadores y registros existentes, pero no podrás dar de alta o reactivar más empleados ni checadores hasta liberar espacios o ampliar tu plan.</li>
+</ul>
+
+<h2 id="seguridad">14. Seguridad y privacidad</h2>
+<ul>
+  <li>No hay servidores propios almacenando tu operación diaria ni envío automático de tus registros.</li>
+  <li>Las checadas se firman con llaves criptográficas locales por dispositivo y los respaldos y archivos de vinculación se protegen con cifrado autenticado.</li>
+  <li>Conserva tus credenciales (PIN de supervisor, PIN de empleados y código <code>CHK-…</code>) en lugar seguro y revisa nuestro <a href="privacidad.html">Aviso de privacidad</a> y <a href="terminos.html">Términos de uso</a>.</li>
+</ul>
+
+<h2 id="problemas">15. Solución de problemas</h2>
+<ul>
+  <li><strong>El archivo no puede importarse:</strong> confirma que no esté corrupto o incompleto y que corresponda al flujo correcto (registros en Importar registros, respaldo en Tengo un respaldo, vinculación en Checadores fijos).</li>
+  <li><strong>Registros repetidos o duplicados:</strong> JornaClave identifica los existentes y solo agrega los nuevos sin duplicarlos.</li>
+  <li><strong>PIN incorrecto:</strong> tras varios intentos se activa una espera progresiva; si lo olvidaste usa <strong>Olvidé mi PIN</strong>.</li>
+  <li><strong>Clave temporal vencida o falla de vinculación:</strong> el archivo de vinculación vence a los 7 días y su token es de un solo uso por enlace; genera un archivo nuevo en Checadores fijos.</li>
+  <li><strong>Dispositivo sin internet:</strong> los tres modos checan y operan sin conexión; usa WhatsApp, correo, Drive o almacenamiento local para transferir archivos entre dispositivos.</li>
+  <li><strong>Problemas al exportar o verificar reportes, o capacidad alcanzada:</strong> si un PDF o CSV no muestra código legible en el Verificador, pega manualmente el SHA-256 de 64 caracteres del reporte; guarda en Descargas si falla el selector de compartir y revisa <strong>Mi plan</strong> si alcanzaste tu límite o venció el plan.</li>
+</ul>
+
+<h2 id="contacto">16. Contacto</h2>
+<ul>
+  <li><strong>Sitio oficial:</strong> <a href="index.html">JornaClave Web</a></li>
+  <li><strong>WhatsApp oficial de soporte:</strong> <a href="https://wa.me/528131754656" target="_blank" rel="noopener">Contactar por WhatsApp (+52 81 3175 4656)</a></li>
+  <li><strong>Correo de soporte:</strong> <a href="mailto:jesusoscar76@gmail.com">jesusoscar76@gmail.com</a></li>
+  <li><strong>Página de Facebook:</strong> <a href="https://www.facebook.com/JornaClave" target="_blank" rel="noopener">facebook.com/JornaClave</a></li>
+  <li><strong>Centro de ayuda:</strong> <a href="soporte.html">soporte.html</a></li>
+  <li><strong>Documentos legales:</strong> <a href="privacidad.html">Aviso de privacidad</a> · <a href="terminos.html">Términos de uso</a></li>
+</ul>
+
 <div class="acciones"><button class="btn" onclick="window.print()">Imprimir o guardar en PDF</button></div>
 </article></main>
-<footer><a href="index.html">Inicio</a><a href="manual.html">Manual</a><a href="soporte.html">Soporte</a><a href="privacidad.html">Aviso de privacidad</a><a href="terminos.html">Términos de uso</a><a href="https://www.facebook.com/JornaClave" target="_blank" rel="noopener">Facebook</a><span>© 2026 JornaClave · Hecho en Monterrey, México</span></footer>
+<footer><a href="index.html">Inicio</a><a href="manual.html">Manual</a><a href="soporte.html">Soporte</a><a href="privacidad.html">Aviso de privacidad</a><a href="terminos.html">Términos de uso</a><a href="https://wa.me/528131754656" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/JornaClave" target="_blank" rel="noopener">Facebook</a><span>© 2026 JornaClave · Hecho en Monterrey, México</span></footer>
 </body>
 </html>
