@@ -77,11 +77,11 @@ h2{font-size:38px;font-weight:800;letter-spacing:-.5px;text-align:center}
 .reglas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1000px;margin:34px auto 0}
 .regla{background:var(--navy2);border-radius:14px;padding:18px;font-size:14px;color:#C9D3DA}
 .regla b{display:block;color:#fff;margin-bottom:4px}
-.tester{background:linear-gradient(135deg,#0A8447,#16A34A);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
-.tester h2{text-align:left;color:#fff}
-.tester p{color:#E1F7E8;font-size:17px;margin:14px 0 0}
-.tester ul{list-style:none;display:grid;gap:10px}
-.tester li{background:rgba(255,255,255,.14);border-radius:12px;padding:12px 16px;font-size:15px}
+.asesoria{background:linear-gradient(135deg,#0A8447,#16A34A);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.asesoria h2{text-align:left;color:#fff}
+.asesoria p{color:#E1F7E8;font-size:17px;margin:14px 0 0}
+.asesoria ul{list-style:none;display:grid;gap:10px}
+.asesoria li{background:rgba(255,255,255,.14);border-radius:12px;padding:12px 16px;font-size:15px}
 .soporte .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card-s{border:1px solid var(--borde);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px}
 .card-s p{color:var(--gris);font-size:15px;flex:1}
@@ -95,14 +95,14 @@ footer{background:var(--navy);color:#8EA0AC;padding:46px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 footer .l{display:flex;gap:22px;flex-wrap:wrap}
 footer a:hover{color:#fff}
-@media(max-width:900px){.hero .wrap,.tester{grid-template-columns:1fr}.tel{display:none}.pasos,.grid-f,.modos,.soporte .cards{grid-template-columns:1fr}.reglas{grid-template-columns:1fr 1fr}h1{font-size:40px}.links{display:none}.tester{padding:34px}}
+@media(max-width:900px){.hero .wrap,.asesoria{grid-template-columns:1fr}.tel{display:none}.pasos,.grid-f,.modos,.soporte .cards{grid-template-columns:1fr}.reglas{grid-template-columns:1fr 1fr}h1{font-size:40px}.links{display:none}.asesoria{padding:34px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
  <a class="marca" href="#"><img src="img/logo.png" alt="JornaClave"><span>Jorna<b>Clave</b></span></a>
  <nav class="links"><a href="#como">Cómo funciona</a><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#soporte">Soporte</a></nav>
- <a class="btn btn-verde" href="#prueba" style="padding:10px 18px">Quiero probarla</a>
+ <a class="btn btn-verde" href="https://play.google.com/store/apps/details?id=com.soyoskarsanchez.checaya" target="_blank" rel="noopener" style="padding:10px 18px">Ver en Google Play</a>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -111,14 +111,11 @@ footer a:hover{color:#fff}
   <h1>Registra la entrada y salida de tu equipo, <em>fácil y seguro.</em></h1>
   <p class="sub">JornaClave convierte un celular o tableta en el checador de tu negocio. Sin internet obligatorio, sin huella y con reportes listos para nómina o inspección.</p>
   <div class="tiendas">
-   <a class="btn btn-oscuro" href="#" aria-label="Próximamente en Google Play">
+   <a class="btn btn-oscuro" href="https://play.google.com/store/apps/details?id=com.soyoskarsanchez.checaya" target="_blank" rel="noopener" aria-label="Ver JornaClave en Google Play">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="#22C55E"><path d="M4 2.5v19l10-9.5L4 2.5zm11.2 10.6l2.6 2.5-11.3 6.3 8.7-8.8zm0-2.2L6.5 2.1l11.3 6.3-2.6 2.5zm3.9 1.1l-2.4 2.3-2.6-2.5 2.6-2.5 2.4 1.4c.7.4.7.9 0 1.3z"/></svg>
-    <span><small>Muy pronto en</small><strong>Google Play</strong></span></a>
-   <a class="btn btn-oscuro" href="#" aria-label="Próximamente en App Store" style="opacity:.55">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.9-4.3zM13.9 4.9c.7-.8 1.2-2 1-3.2-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.9-1.1 3.1 1.2.1 2.3-.6 3-1.4z"/></svg>
-    <span><small>Más adelante en</small><strong>App Store</strong></span></a>
+    <span><small>Ver en</small><strong>Google Play</strong></span></a>
   </div>
-  <p class="nota">Disponible para Android. Estamos en pruebas con negocios locales.</p>
+  <p class="nota">Para Android. Disponibilidad según el lanzamiento oficial en Google Play.</p>
  </div>
  <div class="tel">
   <div class="neg">Taller San José · Entrada</div>
@@ -178,9 +175,18 @@ footer a:hover{color:#fff}
 </div></section>
 
 <section id="prueba"><div class="wrap">
- <div class="tester">
-  <div><h2>¿Quieres ser tester de JornaClave?</h2><p>Estamos buscando negocios para probar la app. Si quieres ser tester, contáctanos por Facebook y te damos los detalles.</p><div style="margin-top:26px"><a class="btn btn-borde" href="https://www.facebook.com/ChecaYaApp" target="_blank" rel="noopener">Escríbenos por Facebook</a></div></div>
-  <ul><li>Ayuda para configurarla</li><li>Tu opinión define cómo queda la app</li><li>Requisito: un celular o tableta Android</li></ul>
+ <div class="asesoria" id="asesoria">
+  <div>
+   <h2>¿Necesitas asesoría personalizada?</h2>
+   <p><strong>Atención personalizada en Monterrey y área metropolitana.</strong></p>
+   <p>¿Necesitas ayuda para implementar JornaClave en tu empresa? Te ofrecemos atención personalizada para resolver tus dudas y ayudarte a configurar el sistema de asistencia de tu negocio.</p>
+   <div class="tiendas" style="margin-top:26px">
+    <a class="btn btn-borde" href="https://wa.me/528131754656" target="_blank" rel="noopener">Contáctanos por WhatsApp</a>
+    <a class="btn btn-borde" href="https://www.facebook.com/ChecaYaApp" target="_blank" rel="noopener">Escríbenos por Facebook</a>
+   </div>
+   <p>WhatsApp: +52 81 3175 4656</p>
+  </div>
+  <ul><li>Orientación para implementar JornaClave</li><li>Ayuda para elegir el plan adecuado</li><li>Configuración de empleados y checadores</li><li>Atención previa cita en Monterrey y área metropolitana</li></ul>
  </div>
 </div></section>
 
