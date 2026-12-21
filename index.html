@@ -1,13 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="img/favicon.png">
 <title>JornaClave · Registro de jornada fácil y seguro</title>
-<meta name="description" content="JornaClave: app para registrar la entrada y salida de tus empleados. Sin internet obligatorio, sin huella, con reportes en PDF y Excel. Para negocios de México.">
+<meta name="description" content="JornaClave: registro de jornada y asistencia en Android para negocios de México y otros países. Sin internet obligatorio, con reportes PDF y Excel, respaldos cifrados y horarios configurables.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
 <style>
 :root{--verde:#16A34A;--verde-claro:#22C55E;--verde-osc:#0A8447;--navy:#121B22;--navy2:#1B2731;--fondo:#F4F7F5;--texto:#0F172A;--gris:#5B6B78;--naranja:#F97316;--borde:#E3E8E5}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -35,7 +35,7 @@ h1{font-size:54px;line-height:1.08;font-weight:800;letter-spacing:-1px}
 h1 em{font-style:normal;color:var(--verde-claro)}
 .hero p.sub{color:#B8C4CC;font-size:19px;margin:22px 0 32px;max-width:540px}
 .tiendas{display:flex;gap:14px;flex-wrap:wrap}
-.nota{color:#7F909C;font-size:13px;margin-top:14px}
+.nota{color:#9AAEBB;font-size:13px;margin-top:14px}
 .tel{justify-self:center;width:300px;height:600px;background:#0B1116;border-radius:44px;border:10px solid #26333D;padding:22px 18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .tel .reloj{text-align:center;color:#fff;font-size:58px;font-weight:800;margin-top:24px;letter-spacing:-2px}
 .tel .fecha{text-align:center;color:#8EA0AC;font-size:14px;margin-top:-10px}
@@ -43,7 +43,7 @@ h1 em{font-style:normal;color:var(--verde-claro)}
 .tel .b{border-radius:20px;padding:26px 0;text-align:center;font-weight:800;font-size:22px;color:#fff}
 .tel .e{background:var(--verde);margin-top:auto}.tel .s{background:var(--naranja)}
 .tel .ok{background:var(--navy2);border-radius:14px;padding:12px;color:#C9F5D6;font-size:13px;text-align:center}
-section{padding:90px 0}
+section{padding:90px 0;scroll-margin-top:68px}
 h2{font-size:38px;font-weight:800;letter-spacing:-.5px;text-align:center}
 .lead{text-align:center;color:var(--gris);font-size:18px;max-width:680px;margin:14px auto 50px}
 .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -62,16 +62,16 @@ h2{font-size:38px;font-weight:800;letter-spacing:-.5px;text-align:center}
 .modo h3{font-size:22px;margin:6px 0 8px}
 .modo p{color:#B8C4CC;font-size:15px}
 .precios{background:var(--navy);color:#fff}
-.precios .lead{color:#B8C4CC}
+.precios .lead{color:#B8C4CC;margin-bottom:14px}
 .tabla{max-width:760px;margin:0 auto;background:var(--navy2);border-radius:20px;overflow:hidden}
 .fila{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;padding:13px 24px;border-bottom:1px solid #26333D;font-size:15px}
-.fila.enc{background:#0E161C;color:#8EA0AC;font-size:13px;font-weight:700}
+.fila.enc{background:#0E161C;color:#A8B8C3;font-size:13px;font-weight:700}
 .fila span:not(:first-child){text-align:right}
 .fila .m{font-weight:800;color:var(--verde-claro)}
-.fila .a s{color:#8EA0AC;font-size:13px;margin-right:8px}.fila .a b{font-weight:800;color:var(--verde-claro)}
+.fila .a s{color:#A8B8C3;font-size:13px;margin-right:8px}.fila .a b{font-weight:800;color:var(--verde-claro)}
 .fila .capacidad small{display:block;color:#B8C4CC;font-size:12px;line-height:1.35;margin-top:3px}
 .fila .a{white-space:nowrap}.fila .m{white-space:nowrap}
-.oferta{max-width:760px;margin:0 auto 18px;text-align:center}.oferta .pill{margin-bottom:0;font-size:16px;padding:9px 20px}
+.oferta{max-width:760px;margin:22px auto 18px;text-align:center}.oferta .pill{margin-bottom:0;font-size:16px;padding:9px 20px}
 .promo-nota{max-width:760px;margin:16px auto 0;background:var(--navy2);border-left:4px solid var(--verde-claro);border-radius:12px;padding:14px 18px;font-size:14px;color:#C9D3DA;text-align:left}
 @media(max-width:600px){.fila{grid-template-columns:.95fr 1.1fr .85fr 1fr;gap:6px;padding:13px 10px;font-size:12px}.fila.enc{font-size:11px}.fila .a s{display:block;margin:0;font-size:11px}.fila .capacidad small{font-size:10px}.precios .wrap{padding:0 12px}}
 .reglas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1000px;margin:34px auto 0}
@@ -87,7 +87,7 @@ h2{font-size:38px;font-weight:800;letter-spacing:-.5px;text-align:center}
 .card-s p{color:var(--gris);font-size:15px;flex:1}
 .faq{max-width:780px;margin:0 auto}
 details{border-bottom:1px solid var(--borde);padding:18px 4px}
-summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:14px}
 summary::after{content:"+";color:var(--verde);font-size:22px}
 details[open] summary::after{content:"–"}
 details p{color:var(--gris);margin-top:10px}
@@ -96,28 +96,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 footer .l{display:flex;gap:22px;flex-wrap:wrap}
 footer a:hover{color:#fff}
 @media(max-width:900px){.hero .wrap,.asesoria{grid-template-columns:1fr}.tel{display:none}.pasos,.grid-f,.modos,.soporte .cards{grid-template-columns:1fr}.reglas{grid-template-columns:1fr 1fr}h1{font-size:40px}.links{display:none}.asesoria{padding:34px}}
+@media(max-width:380px){.nav .btn{font-size:12px;white-space:nowrap}.marca{font-size:18px}.nav{gap:8px}.nav .marca img{width:32px;height:32px}.wrap{padding:0 18px}.reglas{grid-template-columns:1fr}h2{font-size:30px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
  <a class="marca" href="#"><img src="img/logo.png" alt="JornaClave"><span>Jorna<b>Clave</b></span></a>
- <nav class="links"><a href="#como">Cómo funciona</a><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#soporte">Soporte</a></nav>
+ <nav class="links" aria-label="Navegación principal"><a href="#como">Cómo funciona</a><a href="#funciones">Funciones</a><a href="#precios">Precios</a><a href="#soporte">Soporte</a></nav>
  <a class="btn btn-verde" href="https://play.google.com/store/apps/details?id=com.soyoskarsanchez.checaya" target="_blank" rel="noopener" style="padding:10px 18px">Ver en Google Play</a>
 </div></header>
 
 <section class="hero"><div class="wrap">
  <div>
-  <span class="pill">Listo para el registro electrónico de jornada 2027</span>
+  <span class="pill">Control de asistencia para negocios y equipos de trabajo</span>
   <h1>Registra la entrada y salida de tu equipo, <em>fácil y seguro.</em></h1>
-  <p class="sub">JornaClave convierte un celular o tableta en el checador de tu negocio. Sin internet obligatorio, sin huella y con reportes listos para nómina o inspección.</p>
+  <p class="sub">JornaClave convierte un celular o tableta Android en el checador de tu negocio. Registra la jornada sin internet permanente, organiza tus horarios y genera reportes para administrar a tu personal en México y otros países.</p>
   <div class="tiendas">
    <a class="btn btn-oscuro" href="https://play.google.com/store/apps/details?id=com.soyoskarsanchez.checaya" target="_blank" rel="noopener" aria-label="Ver JornaClave en Google Play">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="#22C55E"><path d="M4 2.5v19l10-9.5L4 2.5zm11.2 10.6l2.6 2.5-11.3 6.3 8.7-8.8zm0-2.2L6.5 2.1l11.3 6.3-2.6 2.5zm3.9 1.1l-2.4 2.3-2.6-2.5 2.6-2.5 2.4 1.4c.7.4.7.9 0 1.3z"/></svg>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#22C55E" aria-hidden="true"><path d="M4 2.5v19l10-9.5L4 2.5zm11.2 10.6l2.6 2.5-11.3 6.3 8.7-8.8zm0-2.2L6.5 2.1l11.3 6.3-2.6 2.5zm3.9 1.1l-2.4 2.3-2.6-2.5 2.6-2.5 2.4 1.4c.7.4.7.9 0 1.3z"></path></svg>
     <span><small>Ver en</small><strong>Google Play</strong></span></a>
   </div>
-  <p class="nota">Para Android. Disponibilidad según el lanzamiento oficial en Google Play.</p>
+  <p class="nota">Para Android compatible. Disponibilidad según el lanzamiento oficial y el país en Google Play.</p>
  </div>
- <div class="tel">
+ <div class="tel" aria-label="Ejemplo de pantalla de checador">
   <div class="neg">Taller San José · Entrada</div>
   <div class="reloj">08:02</div>
   <div class="fecha">lunes, 4 de enero</div>
@@ -129,48 +130,56 @@ footer a:hover{color:#fff}
 
 <section id="como"><div class="wrap">
  <h2>Así de simple funciona</h2>
- <p class="lead">Sin cuentas, sin servidores y sin instalar aparatos. Todo se queda en los dispositivos de tu negocio.</p>
+ <p class="lead">Aprovecha los equipos Android compatibles que ya tienes. Los registros se guardan en los dispositivos de tu negocio y puedes transferirlos al supervisor cuando los necesites.</p>
  <div class="pasos">
-  <div class="paso"><div class="num">1</div><h3>Da de alta a tu equipo</h3><p>Desde tu celular agregas a tus empleados y les asignas un PIN de 4 dígitos.</p></div>
-  <div class="paso"><div class="num">2</div><h3>Tus empleados checan</h3><p>Con su nombre y PIN en una tableta del local, o desde su celular con ubicación si trabajan en campo.</p></div>
-  <div class="paso"><div class="num">3</div><h3>Recibes tus reportes</h3><p>Juntas los registros y generas PDF y Excel listos para nómina o para una inspección.</p></div>
+  <div class="paso"><div class="num">1</div><h3>Da de alta a tu equipo</h3><p>Configura tu negocio, elige el plan adecuado y agrega empleados con su PIN y los horarios que necesiten.</p></div>
+  <div class="paso"><div class="num">2</div><h3>Tus empleados checan</h3><p>Con PIN o gafete QR en un checador fijo, o desde su celular vinculado cuando trabajan en campo.</p></div>
+  <div class="paso"><div class="num">3</div><h3>Recibes tus reportes</h3><p>Reúne los registros y genera PDF y Excel para revisar horarios, asistencias, incidencias y tiempos trabajados.</p></div>
  </div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
  <div class="modos">
-  <div class="modo"><span class="t">Para el dueño</span><h3>Supervisor</h3><p>Da de alta, corrige, revisa alertas y saca reportes. También puede usar su celular como checador.</p></div>
-  <div class="modo"><span class="t">Para la entrada del local</span><h3>Checador fijo</h3><p>Una tableta o celular, aunque sea usado. Nombre y PIN, o gafete con QR. Bloqueado para que nadie salga de la app.</p></div>
-  <div class="modo"><span class="t">Para el trabajo en campo</span><h3>Empleado</h3><p>Checa desde su celular. La ubicación se toma solo al checar; nunca se rastrea durante el día.</p></div>
+  <div class="modo"><span class="t">Para el dueño o encargado</span><h3>Supervisor</h3><p>Administra empleados, horarios, incidencias y reportes. También puede utilizar su dispositivo como un checador del plan.</p></div>
+  <div class="modo"><span class="t">Para las instalaciones</span><h3>Checador fijo</h3><p>Utiliza una tableta o celular compatible, incluso uno que ya tengas. Registro con PIN o gafete QR y bloqueo en la app cuando el dispositivo lo admite.</p></div>
+  <div class="modo"><span class="t">Para el trabajo en campo</span><h3>Empleado</h3><p>Checa desde su celular autorizado. La ubicación, cuando se solicita, se obtiene al checar, sin rastreo continuo.</p></div>
  </div>
 </div></section>
 
 <section id="funciones" class="funciones"><div class="wrap">
  <h2>Todo lo que tu negocio necesita</h2>
- <p class="lead">Pensado para talleres, comercios, restaurantes, consultorios y empresas de hasta 300 empleados.</p>
+ <p class="lead">Para comercios, talleres, restaurantes, consultorios, servicios, negocios con trabajadores de campo y empresas de hasta 300 empleados. Jornada configurable para operaciones en México y otros países.</p>
  <div class="grid-f">
-  <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Firma digital</h3><p>Cada registro va firmado. Las correcciones quedan registradas y visibles.</p></div>
-  <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.5a10 10 0 0 1 14 0"/><line x1="3" y1="3" x2="21" y2="21"/></svg></div><h3>Funciona sin internet</h3><p>Se checa aunque no haya señal. Los datos nunca salen de tu negocio sin tu permiso.</p></div>
-  <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h3>Ubicación al checar</h3><p>Avisa si alguien checa fuera del lugar de trabajo o con ubicación falsa.</p></div>
-  <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.9"/></svg></div><h3>Nadie se queda sin registro</h3><p>Quien no tiene celular checa en el local, en el celular de un compañero o lo registra el supervisor.</p></div>
-  <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div><h3>Reportes en PDF y Excel</h3><p>Horas, horas extra, alertas y hoja semanal para firma. Exportación lista para inspección.</p></div>
-  <div class="f"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><h3>Sin huella y sin anuncios</h3><p>No usamos biometría. Empleados y checadores usan la app gratis.</p></div>
+  <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div><h3>Integridad de los registros</h3><p>Los registros se protegen mediante firmas criptográficas. Las correcciones autorizadas conservan su trazabilidad.</p></div>
+  <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0"></path><path d="M5 12.5a10 10 0 0 1 14 0"></path><line x1="3" y1="3" x2="21" y2="21"></line></svg></div><h3>Funciona sin internet</h3><p>Registra asistencias aunque no haya señal. Los datos se guardan localmente y puedes respaldarlos y transferirlos.</p></div>
+  <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></div><h3>Ubicación al checar</h3><p>Configura políticas de ubicación y lugares de trabajo. Revisa avisos de checadas fuera del radio o posibles ubicaciones simuladas.</p></div>
+  <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path><circle cx="10" cy="7" r="4"></circle><path d="M21 21v-2a4 4 0 0 0-3-3.9"></path></svg></div><h3>Nadie necesita comprar un celular</h3><p>Quien no tiene celular puede checar en el equipo compartido o mediante el registro autorizado por el supervisor o un compañero habilitado.</p></div>
+  <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg></div><h3>Reportes y documentación</h3><p>PDF, Excel, horas trabajadas y hoja semanal. El perfil México incluye un paquete ZIP para inspección con listados CSV y archivos originales.</p></div>
+  <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg></div><h3>Sin huella para checar y sin anuncios</h3><p>El registro de asistencia utiliza identificación por PIN o QR. El negocio administra las fotografías y permisos según su configuración.</p></div>
  </div>
 </div></section>
 
 <section id="precios" class="precios"><div class="wrap">
  <h2>Precios claros, sin letras chiquitas</h2>
- <p class="lead">Solo paga el dueño o supervisor. Prueba gratis de 20 días al suscribirte en Google Play, según elegibilidad.</p>
- <p class="nota" style="text-align:center">Acceso gratuito de lanzamiento hasta el 15 de enero de 2027, sin tarjeta ni suscripción previa. La prueba de 20 días de Google Play es independiente; después se cobrará el precio del plan si no cancelas antes de que termine.</p>
-  <div class="oferta"><span class="pill">¡Próxima oferta de lanzamiento! Paga 5 meses y disfruta 12</span></div>
- <div class="tabla" id="tabla"><div class="fila enc"><span>Plan</span><span>Capacidad</span><span>Mensual</span><span>Anual</span></div></div>
- <p class="nota" style="text-align:center;margin-top:14px">Precios en pesos mexicanos con IVA incluido. Capacidad máxima de empleados y checadores por plan. El precio anual regular equivale a 10 mensualidades.</p>
- <p class="promo-nota"><b style="color:#fff">Promoción de lanzamiento:</b> 50% de descuento sobre la anualidad regular durante el primer año. Oferta para clientes elegibles del 1 de enero al 30 de junio de 2027, sujeta al lanzamiento oficial de JornaClave en Google Play. A partir del 1 de julio de 2027, las nuevas contrataciones anuales serán a precio regular. Todas las renovaciones posteriores al primer año promocional serán a precio regular. Las mensualidades conservan su precio regular. Las suscripciones se renuevan automáticamente, salvo cancelación en Google Play.</p>
+ <p class="lead">El negocio contrata una suscripción de acuerdo con su capacidad. Obtén 20 días de prueba gratis en Google Play si eres un nuevo suscriptor elegible.</p>
+ <p class="nota" style="text-align:center;max-width:760px;margin:0 auto">La prueba se ofrece al contratar una suscripción cuando Google Play confirma tu elegibilidad. Consulta el precio y la fecha del siguiente cargo antes de aceptar. No existe un plan gratuito permanente.</p>
+ <div class="oferta"><span class="pill">Oferta de lanzamiento: 50% de descuento en la primera anualidad*</span></div>
+ <div class="tabla" id="tabla" role="table" aria-label="Planes y precios de referencia en pesos mexicanos">
+ <div class="fila enc" role="row"><span role="columnheader">Plan</span><span role="columnheader">Capacidad</span><span role="columnheader">Mensual</span><span role="columnheader">Anual*</span></div>
+ <div class="fila" role="row"><span role="cell">Plan Micro</span><span class="capacidad" role="cell">Hasta 5<small>1 checador</small></span><span class="m" role="cell">$75</span><span class="a" role="cell"><s>$750</s><b>$375</b></span></div>
+ <div class="fila" role="row"><span role="cell">Plan 10</span><span class="capacidad" role="cell">Hasta 10<small>1 checador</small></span><span class="m" role="cell">$99</span><span class="a" role="cell"><s>$990</s><b>$495</b></span></div>
+ <div class="fila" role="row"><span role="cell">Plan 20</span><span class="capacidad" role="cell">Hasta 20<small>2 checadores</small></span><span class="m" role="cell">$149</span><span class="a" role="cell"><s>$1,490</s><b>$745</b></span></div>
+ <div class="fila" role="row"><span role="cell">Plan 50</span><span class="capacidad" role="cell">Hasta 50<small>5 checadores</small></span><span class="m" role="cell">$299</span><span class="a" role="cell"><s>$2,990</s><b>$1,495</b></span></div>
+ <div class="fila" role="row"><span role="cell">Plan 100</span><span class="capacidad" role="cell">Hasta 100<small>10 checadores</small></span><span class="m" role="cell">$499</span><span class="a" role="cell"><s>$4,990</s><b>$2,495</b></span></div>
+ <div class="fila" role="row"><span role="cell">Plan 300</span><span class="capacidad" role="cell">Hasta 300<small>30 checadores</small></span><span class="m" role="cell">$1,199</span><span class="a" role="cell"><s>$11,990</s><b>$5,995</b></span></div>
+ </div>
+ <p class="nota" style="text-align:center;margin-top:14px;max-width:760px;margin-left:auto;margin-right:auto">Precios de referencia en pesos mexicanos con IVA incluido. Capacidad por empleados activos y checadores fijos. El precio anual regular equivale a 10 mensualidades. En otros países, Google Play muestra los precios y moneda locales disponibles.</p>
+ <p class="promo-nota"><b style="color:#fff">*Promoción de lanzamiento:</b> 50% de descuento sobre la anualidad regular durante el primer año, prevista del 1 de enero al 30 de junio de 2027. Sujeta al lanzamiento oficial, disponibilidad y elegibilidad en Google Play. Los importes tachados corresponden al precio anual regular de referencia. Las nuevas contrataciones anuales posteriores a la promoción y las renovaciones después del primer año promocional se realizan al precio regular aplicable. La mensualidad conserva su precio regular. Google Play muestra las condiciones definitivas y gestiona la renovación automática, salvo cancelación.</p>
  <div class="reglas">
-  <div class="regla"><b>Empleados gratis</b>Los empleados y checadores no pagan por separado. Se aplican los límites del plan contratado.</div>
-  <div class="regla"><b>Cambia cuando quieras</b>Sube o baja de plan en cualquier momento.</div>
-  <div class="regla"><b>Sucursales</b>Desde el Plan 20, ilimitadas, dentro de los límites de empleados y checadores del plan.</div>
-  <div class="regla"><b>Tus datos siempre</b>Si dejas de pagar, nadie deja de checar. Conservas tus registros y respaldos; los reportes del negocio requieren un plan vigente.</div>
+  <div class="regla"><b>Sin cobro por empleado</b>El negocio contrata el plan. Los empleados y checadores no pagan una suscripción por separado.</div>
+  <div class="regla"><b>Planes flexibles</b>Amplía o reduce tu plan según tus necesidades y las condiciones de cambio que confirme Google Play.</div>
+  <div class="regla"><b>Varios checadores</b>Utiliza los equipos compartidos incluidos en tu plan. Consulta la capacidad de personal y checadores en Mi plan.</div>
+  <div class="regla"><b>Conserva tus registros</b>Sin suscripción vigente, los empleados existentes pueden continuar checando. Las altas y los reportes administrativos se bloquean hasta recuperar un derecho vigente.</div>
  </div>
 </div></section>
 
@@ -182,7 +191,7 @@ footer a:hover{color:#fff}
    <p>¿Necesitas ayuda para implementar JornaClave en tu empresa? Te ofrecemos atención personalizada para resolver tus dudas y ayudarte a configurar el sistema de asistencia de tu negocio.</p>
    <div class="tiendas" style="margin-top:26px">
     <a class="btn btn-borde" href="https://wa.me/528131754656" target="_blank" rel="noopener">Contáctanos por WhatsApp</a>
-    <a class="btn btn-borde" href="https://www.facebook.com/ChecaYaApp" target="_blank" rel="noopener">Escríbenos por Facebook</a>
+    <a class="btn btn-borde" href="https://www.facebook.com/JornaClave" target="_blank" rel="noopener">Escríbenos por Facebook</a>
    </div>
    <p>WhatsApp: +52 81 3175 4656</p>
   </div>
@@ -194,36 +203,31 @@ footer a:hover{color:#fff}
  <h2>Ayuda y soporte</h2>
  <p class="lead">Estamos para ayudarte a que JornaClave funcione en tu negocio.</p>
  <div class="cards">
-  <div class="card-s"><h3>Manual de uso</h3><p>Guía paso a paso para supervisores y empleados. Puedes imprimirla o guardarla en PDF.</p><a class="btn btn-verde" href="manual.html">Ver manual</a></div>
+  <div class="card-s"><h3>Manual de uso</h3><p>Guía paso a paso para supervisores, checadores y empleados. Puedes imprimirla o guardarla en PDF.</p><a class="btn btn-verde" href="manual.html">Ver manual</a></div>
   <div class="card-s"><h3>Escríbenos</h3><p>¿Una falla o una duda? Cuéntanos qué pasó y te respondemos.</p><a class="btn btn-verde" href="soporte.html">Ir a soporte</a></div>
-  <div class="card-s"><h3>Facebook</h3><p>Novedades, consejos y mensajes directos.</p><a class="btn btn-borde" href="https://www.facebook.com/ChecaYaApp" target="_blank" rel="noopener">Ir a la página</a></div>
+  <div class="card-s"><h3>Facebook</h3><p>Novedades, consejos y mensajes directos.</p><a class="btn btn-borde" href="https://www.facebook.com/JornaClave" target="_blank" rel="noopener">Ir a la página</a></div>
  </div>
 </div></section>
 
 <section><div class="wrap">
  <h2>Preguntas frecuentes</h2>
  <div class="faq" style="margin-top:40px">
-  <details><summary>¿Necesito internet?</summary><p>No para checar. Solo para enviar archivos a tu supervisor y para renovar tu plan.</p></details>
-  <details><summary>¿Tengo que comprar un reloj checador?</summary><p>No. Basta un celular o tableta Android, incluso uno usado o económico.</p></details>
-  <details><summary>¿Mis empleados pagan?</summary><p>No. Solo paga el supervisor. Los empleados usan la app gratis y sin anuncios.</p></details>
-  <details><summary>¿JornaClave me ayuda con la reforma laboral de 2027?</summary><p>JornaClave genera un registro electrónico de la jornada con firma digital, listo para inspección. JornaClave no es asesoría legal: para dudas sobre tus obligaciones, consulta a tu contador o abogado laboral.</p></details>
-  <details><summary>¿Rastrean a mis empleados?</summary><p>No. La ubicación solo se toma en el momento de checar, y solo si el negocio lo pide.</p></details>
-  <details><summary>¿Qué pasa si pierdo mi celular?</summary><p>Con tu respaldo y tu PIN recuperas todo en un celular nuevo.</p></details>
+  <details><summary>¿Necesito internet?</summary><p>No para registrar la asistencia. Se requiere conexión cuando descargas la app, contratas, restauras o verificas una suscripción y cuando utilizas servicios externos para transferir archivos. Los registros se almacenan localmente.</p></details>
+  <details><summary>¿Tengo que comprar un reloj checador?</summary><p>Puedes usar un celular o tableta Android compatible, incluso uno que ya tengas. Consulta la compatibilidad de tu dispositivo en Google Play.</p></details>
+  <details><summary>¿Mis empleados pagan?</summary><p>El negocio contrata la suscripción según la capacidad necesaria. Los empleados y checadores vinculados no pagan por separado.</p></details>
+  <details><summary>¿Puedo probar JornaClave gratis?</summary><p>Google Play puede ofrecer 20 días gratuitos a nuevos suscriptores elegibles. Revisa las condiciones de contratación y la fecha del siguiente cargo. Si cancelas antes de que termine la prueba, Google Play aplica las condiciones de cancelación correspondientes. No hay un plan gratuito permanente.</p></details>
+  <details><summary>¿Qué pasa si vence mi plan?</summary><p>Se conservan los empleados, los checadores y los registros existentes. Las checadas pueden continuar. Las altas, reactivaciones y la generación, exportación e impresión de reportes administrativos quedan bloqueadas mientras no tengas un derecho vigente. Puedes recuperar estas funciones contratando o restaurando la suscripción.</p></details>
+  <details><summary>¿JornaClave me ayuda a preparar mi registro electrónico de jornada?</summary><p>JornaClave organiza asistencias y horarios, conserva registros con mecanismos de integridad y cuenta con reportes PDF y Excel. En el perfil México puedes generar un paquete ZIP para inspección que incluye listados CSV y documentación. Consulta con tu asesor las obligaciones, plazos y datos requeridos en tu país y actividad. La app no garantiza por sí sola el cumplimiento jurídico.</p></details>
+  <details><summary>¿Puedo utilizar JornaClave fuera de México?</summary><p>El perfil Internacional permite configurar la jornada semanal y los días festivos sin aplicar automáticamente las referencias exclusivas de México. La contratación y disponibilidad dependen de Google Play en tu país.</p></details>
+  <details><summary>¿Rastrean a mis empleados?</summary><p>La ubicación se obtiene al checar cuando corresponde según las reglas configuradas. JornaClave no rastrea continuamente los desplazamientos del personal.</p></details>
+  <details><summary>¿Qué pasa si pierdo mi celular?</summary><p>Puedes recuperar la información contenida en un respaldo cifrado externo con las credenciales válidas para abrirlo. Guarda copias frecuentes fuera del celular. Los registros creados después del último respaldo o no transferidos pueden faltar en la recuperación.</p></details>
  </div>
 </div></section>
 
 <footer><div class="wrap">
  <a class="marca" href="#" style="font-size:18px"><img src="img/logo.png" alt="" style="width:30px;height:30px"><span>Jorna<b style="color:var(--verde-claro)">Clave</b></span></a>
- <div class="l"><a href="privacidad.html">Aviso de privacidad</a><a href="terminos.html">Términos de uso</a><a href="manual.html">Manual</a><a href="soporte.html">Soporte</a><a href="https://www.facebook.com/ChecaYaApp" target="_blank" rel="noopener">Facebook</a></div>
+ <div class="l"><a href="privacidad.html">Aviso de privacidad</a><a href="terminos.html">Términos de uso</a><a href="manual.html">Manual</a><a href="soporte.html">Soporte</a><a href="https://www.facebook.com/JornaClave" target="_blank" rel="noopener">Facebook</a></div>
  <span>© 2026 JornaClave · Hecho en Monterrey, México</span>
 </div></footer>
-
-<script>
-const planes=[['Plan Micro',5,75,1],['Plan 10',10,99,1],['Plan 20',20,149,2],['Plan 50',50,299,5],['Plan 100',100,499,10],['Plan 300',300,1199,30]];
-const f=n=>'$'+new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(n);
-const nf=n=>new Intl.NumberFormat('en-US').format(n);
-const t=document.getElementById('tabla');
-planes.forEach(([n,e,m,c])=>{const a=m*10;t.insertAdjacentHTML('beforeend',`<div class="fila"><span>${n}</span><span class="capacidad">Hasta ${nf(e)}<small>${nf(c)} ${c===1?'checador':'checadores'}</small></span><span class="m">${f(m)}</span><span class="a"><s>${f(a)}</s><b>${f(a/2)}</b></span></div>`)});
-</script>
 </body>
 </html>
