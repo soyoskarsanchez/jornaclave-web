@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User manual · JornaClave</title>
+<meta name="description" content="JornaClave user manual: time tracking, setup, transfers, reports, backups and subscriptions.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--verde:#16A34A;--verde-claro:#22C55E;--verde-osc:#0A8447;--navy:#121B22;--navy2:#1B2731;--fondo:#F4F7F5;--texto:#0F172A;--gris:#5B6B78;--borde:#E3E8E5}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--texto);background:var(--fondo);line-height:1.65}
+a{color:var(--verde-osc)}
+header{background:var(--navy)}header .w{max-width:860px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:20px;text-decoration:none}.marca img{width:34px;height:34px;border-radius:9px}.marca b{color:var(--verde-claro)}
+nav a{color:#C9D3DA;text-decoration:none;font-size:14px;margin-left:16px}nav a:hover{color:#fff}
+main{max-width:860px;margin:28px auto;padding:0 20px}
+article{background:#fff;border-radius:20px;padding:34px 30px;border:1px solid var(--borde);min-width:0;overflow-wrap:anywhere}
+h1{font-size:32px;line-height:1.2;margin:0 0 10px}h2{font-size:21px;margin:32px 0 10px;padding-top:10px;border-top:1px solid var(--borde)}h3{font-size:17px;margin:18px 0 6px}
+p,li{font-size:16px}ul,ol{padding-left:22px}li{margin:5px 0}
+code{background:#EEF3EF;padding:2px 6px;border-radius:6px;font-size:14px;color:#0A5C32}
+blockquote{margin:16px 0;background:#E6F7EC;border-left:4px solid var(--verde);border-radius:10px;padding:12px 16px;color:#14532d}blockquote p{margin:4px 0}
+.indice{background:#F8FAF8;border:1px solid var(--borde);border-radius:14px;padding:16px 20px;margin:20px 0 24px}
+.indice strong{display:block;margin-bottom:8px;font-size:15px;color:var(--navy)}
+.indice-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:6px 14px;list-style:none;padding:0;margin:0}
+.indice-grid a{text-decoration:none;font-size:14px;font-weight:500}.indice-grid a:hover{text-decoration:underline}
+.tabla-wrap{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--borde);padding:8px 10px;text-align:left}
+th{background:#F1F6F3;color:var(--navy);font-weight:700}
+.acciones{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-block;background:linear-gradient(135deg,#28C252,#0A8447);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;text-decoration:none;border:0;font-size:15px;cursor:pointer;font-family:inherit}
+footer{max-width:860px;margin:0 auto 40px;padding:0 20px;color:var(--gris);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--gris)}
+@media(max-width:600px){nav{display:none}article{padding:24px 18px}h1{font-size:26px}}
+@media print{header,footer,.acciones,.indice{display:none}body{background:#fff}main{margin:0;max-width:none;padding:0}article{border:0;padding:0}a{color:inherit;text-decoration:none}h2,h3{break-after:avoid}tr{break-inside:avoid}.tabla-wrap{overflow:visible}table{font-size:11px}th,td{padding:5px}}
+</style>
+<link rel="canonical" href="https://soyoskarsanchez.github.io/jornaclave-web/manual-en.html"><link rel="alternate" hreflang="es" href="https://soyoskarsanchez.github.io/jornaclave-web/manual.html"><link rel="alternate" hreflang="en" href="https://soyoskarsanchez.github.io/jornaclave-web/manual-en.html"><link rel="alternate" hreflang="x-default" href="https://soyoskarsanchez.github.io/jornaclave-web/manual.html"><style>
+.language-switch{display:inline-flex;align-items:center;gap:3px;flex:none;margin:0;border:1px solid #526473;border-radius:10px;padding:3px;color:#C9D3DA;font:700 12px/1.25 Inter,system-ui,sans-serif;white-space:nowrap}
+.language-switch a{display:block;color:#DCE6ED;text-decoration:none;border-radius:6px;padding:7px 9px;margin:0}
+.language-switch a[aria-current="page"]{background:#22C55E;color:#0B2214}
+.language-switch a:hover{background:#344753;color:#fff}
+.language-switch a[aria-current="page"]:hover{background:#22C55E;color:#0B2214}
+.language-switch a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+header .nav,header .w{height:auto;min-height:64px;gap:12px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+header .nav>.btn{white-space:nowrap}
+@media(max-width:900px){header .nav{justify-content:space-between;gap:8px}}
+@media(max-width:620px){header .nav>.btn{display:none}.language-switch a{padding:7px 9px}}
+@media print{.language-switch{display:none!important}}
+</style></head>
+<body>
+<header><div class="w"><a class="marca" href="index-en.html"><img src="img/logo.png" alt="JornaClave"><span>Jorna<b>Clave</b></span></a>
+<nav aria-label="Main navigation"><a href="index-en.html">Home</a><a href="manual-en.html">Manual</a><a href="soporte-en.html">Support</a><a href="privacidad-en.html">Privacy</a><a href="terminos-en.html">Terms</a></nav><div class="language-switch" role="group" aria-label="Choose language"><a href="manual.html" hreflang="es" lang="es" data-language="es" aria-label="Español" title="Español">ES</a><a href="manual-en.html" hreflang="en" lang="en" data-language="en" aria-label="English" title="English" aria-current="page">EN</a></div></div></header>
+<main><article>
+<h1>JornaClave user manual</h1>
+<p>A practical guide for business owners, managers and employees. To keep a printed or PDF copy, use the <strong>Print or save as PDF</strong> button at the end of this page.</p>
+<blockquote><p>JornaClave helps maintain electronic time and attendance records. Consult your accountant, lawyer or competent authority about the requirements applicable to your business and country. The application does not provide legal, tax or payroll advice.</p></blockquote>
+<div class="indice" aria-label="Manual contents">
+<strong>Manual contents</strong>
+<ol class="indice-grid">
+<li><a href="#introduccion">1. Introduction and modes</a></li>
+<li><a href="#configuracion">2. Initial setup</a></li>
+<li><a href="#empleados">3. Employees</a></li>
+<li><a href="#supervisor">4. Supervisor mode</a></li>
+<li><a href="#checador">5. Fixed time clock and kiosk</a></li>
+<li><a href="#empleado">6. Employee mode and field work</a></li>
+<li><a href="#vinculacion">7. Device linking and transfers</a></li>
+<li><a href="#importacion">8. Import, export and quarantine</a></li>
+<li><a href="#respaldos">9. Backups and recovery</a></li>
+<li><a href="#reportes">10. Reports and documentation</a></li>
+<li><a href="#verificador">11. SHA-256 verifier</a></li>
+<li><a href="#perfiles">12. Regional profiles</a></li>
+<li><a href="#planes">13. Plans and subscriptions</a></li>
+<li><a href="#seguridad">14. Security and privacy</a></li>
+<li><a href="#problemas">15. Troubleshooting</a></li>
+<li><a href="#contacto">16. Contact</a></li>
+</ol></div>
+
+<h2 id="introduccion">1. Introduction and the three modes</h2>
+<p>JornaClave records clock-ins, clock-outs and meal breaks on compatible Android phones and tablets. Records are stored on the device and can be transferred between devices. A continuous internet connection is not required to clock in or out.</p>
+<ul>
+<li><strong>Supervisor:</strong> manages the business, employees, time clocks, attendance exceptions, reports, backups and subscription.</li>
+<li><strong>Fixed time clock:</strong> turns a shared Android device into a time clock. Employees record their working time using a PIN or QR badge.</li>
+<li><strong>Employee:</strong> allows employees to record working time from their linked phone when their attendance mode permits it. They can also view their hours and send records to the supervisor.</li>
+</ul>
+<h3>Devices and connectivity</h3>
+<p>Each device is configured in one mode. You can use a phone or tablet as a time clock and another device to manage the business. The app is designed to work on compatible devices starting with Android 7. Check availability in Google Play, especially for older devices. For large reports or backups, use a device with more available memory and storage if possible.</p>
+<p>Downloading, subscribing, renewing, verifying purchases and transferring files via online services require a connection when applicable. Not all compatible devices offer the same performance.</p>
+
+<h2 id="configuracion">2. Initial setup</h2>
+<ol>
+<li>Open JornaClave and choose <strong>Supervisor</strong>. If you already have a business and want to recover its data, select <strong>I have a backup</strong>.</li>
+<li>Enter the business details, responsible person, address and identification fields appropriate to your regional profile.</li>
+<li>Create your six-digit supervisor PIN. Keep it private.</li>
+<li>Save your business recovery code (<code>CHK-…</code>) in a safe place off the phone.</li>
+<li>Confirm the regional profile, business time zone and reference weekly hours. Review schedules, shifts, grace allowances, meal breaks, holidays, photo and location policies, and any necessary work sites. You can customize the supervisor role name and enable recording of the supervisor's own working time.</li>
+<li>In <strong>My plan</strong>, review the subscriptions and offers available on Google Play. Enrolling new employees or linking new time clocks requires an active entitlement, including the free trial where applicable.</li>
+<li>Enroll your employees and prepare the devices your business will use. Create a backup before starting operations and establish a routine of keeping external copies.</li>
+</ol>
+
+<h3>App language</h3><p>In the bilingual app update, the device language is detected automatically (English or Spanish), or you can choose a language manually in Settings. Each supervisor, time clock or employee device can use its own language. Changing the language does not change the business’s regional profile, time zone, schedules or stored records. Once installed, the language functions work offline. Check Google Play for availability of the bilingual update.</p><h2 id="empleados">3. Employees</h2>
+<ol>
+<li>Go to <strong>Employees → New employee</strong> and enter the requested details, including name, job title and a four-digit PIN.</li>
+<li>Choose the attendance mode: <strong>Fixed</strong>, <strong>Field</strong> or <strong>Both</strong>, depending on the employee's needs.</li>
+<li>Assign the business schedule, a fixed shift, a custom schedule, a scheduled rotation, an automatic rotation or no fixed schedule, as appropriate. Review rest periods and meal-break rules.</li>
+<li>Save the employee profile and, if applicable, generate the QR badge or link the employee's phone.</li>
+</ol>
+<h3>Schedules, location and photographs</h3>
+<p>A scheduled rotation is organized around assigned shifts; an automatic rotation identifies the applicable shift using the configured time margin. For overnight shifts, enable <strong>Clock-out is the next day</strong> when applicable. Configure meal-break duration, whether it counts as working time, whether recording it is mandatory and whether a photograph must be taken during the break.</p>
+<p>Location policies are <strong>Required in the field</strong>, <strong>Always required</strong> and <strong>Optional</strong>. Photo policies let you require no photo, require one every time, require one only in the field or leave the decision to the employee, with the additional option of requiring a meal-break photo. Configure these options for your operations and inform your staff.</p>
+<p>From the employee profile, you can view history, update data, deactivate or reactivate employees and generate documents available for your regional profile. Deactivation retains historical records. After changing schedules or data used by other devices, distribute the update to linked time clocks and phones.</p>
+<p>The employee limit applies to active employees counted toward the plan. If you reach capacity, free up space or purchase an appropriate plan before adding or reactivating more employees.</p>
+
+<h2 id="supervisor">4. Supervisor mode</h2>
+<ul>
+<li><strong>Employees:</strong> manage employee profiles, schedules, deactivation, badges, linking and records.</li>
+<li><strong>Fixed time clocks:</strong> link new devices, distribute configurations, unlink devices and manage capacity.</li>
+<li><strong>Records and transfers:</strong> receive transfers, view attendance punches, and make authorized corrections and justifications.</li>
+<li><strong>Attendance exceptions:</strong> classify absences, leave, medical leave, vacations and other days using the available options.</li>
+<li><strong>Record on behalf of an employee:</strong> record attendance for an employee in exceptional cases. The operation is identified in the record.</li>
+<li><strong>Open time clock:</strong> use the supervisor's device as a shared time clock. It counts as one time clock toward the plan's capacity.</li>
+<li><strong>Reports, Configuration and Settings:</strong> review periods, prepare documents, configure the business, manage the plan and create backups.</li>
+</ul>
+<h3>Corrections and overnight shifts</h3>
+<p>Use the correction features and record the relevant reason. Retain the original records and review the changes reflected in the period. When a shift crosses midnight or includes a meal break at night, configure the correct schedule and check the complete workday in reports, even when it spans two dates or months.</p>
+
+<h2 id="checador">5. Fixed time clock and kiosk mode</h2>
+<ol>
+<li>On the supervisor device, prepare device linking under <strong>Fixed time clocks</strong>.</li>
+<li>On the shared phone or tablet, select <strong>Fixed time clock</strong> and complete linking using the encrypted file and corresponding key or the supported QR method.</li>
+<li>Check that authorized employees appear on the device and distribute any necessary updates.</li>
+<li>The employee selects <strong>CLOCK IN</strong>, <strong>CLOCK OUT</strong>, <strong>START MEAL BREAK</strong> or <strong>END MEAL BREAK</strong>as appropriate. They identify themselves using their PIN or QR badge and follow the on-screen instructions.</li>
+<li>Confirm that the attendance punch was saved correctly. If a photo is required, allow camera access and complete the capture.</li>
+</ol>
+<p>Attendance punches are associated with the linked device and protected by cryptographic mechanisms. PIN-authorized administrative options can prepare transfers and, on supported devices, enable screen pinning in JornaClave.</p>
+<blockquote><p>The time clock can continue recording attendance without internet access. Send records to the supervisor periodically and keep a copy until you confirm that they have been imported correctly. Do not erase or reset a device with records still waiting to be transferred.</p></blockquote>
+
+<h2 id="empleado">6. Employee mode and field work</h2>
+<ol>
+<li>Install JornaClave on the employee's phone and select <strong>Employee</strong>.</li>
+<li>From the employee profile on the supervisor device, select <strong>Link phone</strong> and follow the available QR linking procedure.</li>
+<li>Make sure the employee's attendance mode permits using a personal phone. Grant location or camera permissions when configured by the business and needed.</li>
+<li>Record clock-ins, clock-outs and meal breaks. Review the confirmation and view your hours under <strong>My hours and send period</strong>.</li>
+<li>Prepare or share the period file so the supervisor can incorporate the attendance punches into the business's records.</li>
+</ol>
+<h3>Employees working away from the workplace</h3>
+<p>Field mode is intended for employees using their authorized personal device. If no active work sites are configured, available coordinates are recorded without an out-of-location alert. If active work sites are configured, an attendance punch outside the radius is flagged for review, without blocking it solely for being outside the location. The app can identify approximate location, last known location or indications of simulated location. Mandatory GPS that is unavailable or a simulated location may still generate alerts.</p>
+<p>If the supervisor enables <strong>Can clock in/out for coworkers</strong>, the authorized employee can record attendance for other employees using the app's identification procedure. This permission is granted individually.</p><p>Location and photographs, when applicable, are obtained at the time of the punch. The app does not need to continuously track the employee's movements. GPS accuracy depends on the device, its permissions and reception conditions. If the location is incorrect, check permissions and signal before recording attendance.</p>
+
+<h2 id="vinculacion">7. Linking and transferring between devices</h2>
+<ul>
+<li><strong>Linking fixed time clocks:</strong> export the encrypted linking file from the supervisor device and use the temporary key displayed by the app. The temporary file-linking key is valid for seven days. The internal credential for the initial link is single-use; regenerating the token or replacing a device requires preparing a new link.</li>
+<li><strong>Updates:</strong> after changing employees, schedules, meal breaks, work sites or other rules, select <strong>Update time clocks and phones</strong>. Apply the appropriate update on linked devices.<span> The update includes active field employees, while a fixed time clock continues to show only employees authorized to use it.</span></li>
+<li><strong>Manual transfers:</strong> prepare the records file and share it via your preferred method, such as local storage, WhatsApp, email or Drive. On the supervisor device, use <strong>Import records</strong> or open the file with JornaClave when Android permits it.</li>
+<li><strong>Scheduled transfers:</strong> configure the daily, weekly, every-14-day, monthly or custom frequency, local time, range of records and assisted sharing channel (WhatsApp, email or share menu). Distribute the settings and review the pending transfers panel on the time clock or phone. If a transfer does not complete, follow the app's instructions and use a manual transfer when needed.</li>
+</ul>
+<p>Scheduling does not replace reviewing received records. Verify that the supervisor has imported the files and that no periods are missing before closing a week or generating its report. External sharing apps depend on their availability, permissions and connectivity.</p>
+
+<h2 id="importacion">8. Import, export and quarantine</h2>
+<p>New JornaClave transfer files use the extension <code>.jornaclave</code>. Historical <code>.checaya</code> files remain compatible in applicable procedures.</p><p>Technical file limits are 16 MiB for linking and configuration, 64 MiB for record packages and 128 MiB for backups. Devices with limited memory may need to process smaller periods.</p>
+<ol>
+<li>Open <strong>Import records</strong> on the supervisor device and select the received file or files.</li>
+<li>Wait while the app reviews source identity, integrity, and new and duplicate records.</li>
+<li>Review the result and any alerts. Existing records are identified to prevent duplicates.</li>
+<li>Check the period, attendance punches and imported files before preparing reports.</li>
+</ol>
+<h3>Quarantined files</h3>
+<p>A batch with identity, integrity or continuity issues may require review. Check the reason and evidence. Batches from unknown or unlinked devices or those with inconsistencies may be held. When the app permits resolution, use the supervisor PIN and follow the authorized acceptance or rejection procedure. The history and decision are retained. Do not accept records whose origin you cannot confirm.</p>
+<h3>Interrupted import</h3>
+<p>If the device shuts down or an import does not finish, reopen JornaClave and wait for it to review pending operations. Use <strong>Resume pending import</strong> if the option appears. Some operations may require selecting the original file again. Do not start a restore, data deletion or mode change while recovery is pending.</p>
+<p>Keep the original file until you have confirmed that all records, photographs and other items have been incorporated correctly. If storage is low, free up space without deleting JornaClave data and follow the indicated procedure again.</p>
+
+<h2 id="respaldos">9. Backups and recovery</h2>
+<h3>Create and save a backup</h3>
+<ol>
+<li>In <strong>Settings → Backup</strong>, use <strong>Create backup now</strong> and authorize the operation.</li>
+<li>JornaClave prepares an encrypted file containing the business, its data and items included by the procedure. Wait for confirmation that it was saved successfully.</li>
+<li>Keep a copy off the device in a selected folder, external storage or a service you trust. Keep the credentials needed to open it.</li>
+<li>Back up regularly. Do not rely on a single copy stored on the same phone you use for work.</li>
+</ol>
+<p>On Android 7–9, use the system folder picker to save externally when applicable. On Android 10 and later, the usual destination is Downloads/JornaClave; another folder may also be offered depending on the workflow. Verify the location shown by the app. Some app-specific folders are deleted when the app is uninstalled.</p>
+<h3>Restore on a new device or switch businesses</h3>
+<ol>
+<li>Use <strong>I have a backup</strong> or the corresponding recovery feature. Select a <code>.jornaclave</code> file or a historical backup <code>.checaya</code>.</li>
+<li>Enter a valid credential for that backup. Older backups may require the PIN or recovery code that was valid when they were created. Regenerating the current code does not change the credentials for older backups.</li>
+<li>Review the business identity and the information to be restored.</li>
+<li>If the device is already configured, follow the instructions in the app. You may need to go to <strong>Settings → Advanced options → Switch mode</strong> to prepare the device. Before replacing any data, create and save the requested verified precautionary backup, authorize the operation using the local PIN and complete the required confirmation. If the precautionary protection cannot be verified, the replacement must remain blocked.</li>
+<li>Wait for the restoration to finish. Review employees, records, photos and linked devices. Keep the precautionary backup outside the device.</li>
+</ol>
+<h3>Recovering documents and historical files</h3>
+<p>Precautionary backups may preserve exported documents, transfer history and other additional files. When the backup includes recoverable attachments, open <strong>Recover backup</strong> and follow the available options to extract them individually. Extracted files are unencrypted in the selected folder; protect them as you would any other document containing business data.</p>
+<p>Restoring a business on another device should not automatically repeat archived transfers. Review and reconfigure scheduled transfers and check their continuity.</p>
+<h3>PIN and recovery code</h3>
+<p>If you forget the supervisor PIN, use <strong>Forgot my PIN</strong>. Depending on the device and applicable procedure, you may verify your identity using biometrics or the phone's screen lock, your current recovery code or the recovery procedure offered by support. Keep your current <code>CHK-…</code> in a safe place. Support can guide you through the process, but cannot guarantee that a backup can be decrypted without valid credentials.</p>
+<blockquote><p>Before uninstalling, resetting or switching devices, keep a verified external backup. If you share large files, check available storage and avoid closing the app while it saves or recovers data.</p></blockquote>
+
+<h2 id="reportes">10. Reports and documentation</h2>
+<ol>
+<li>In Supervisor mode, open <strong>Reports</strong> and select the relevant period.</li>
+<li>Select the staff to include. Check that every device has sent its records and review attendance exceptions, corrections and open shifts.</li>
+<li>In the bilingual update, choose the available report language independently of the app language when needed. Mexico inspection packages retain Spanish for the official inspection documentation.</li><li>Generate the document and wait until preparation is complete. You can save, share or print using the available options.</li>
+<li>Keep the document and the original files associated with the period.</li>
+</ol>
+<div class="tabla-wrap"><table>
+<thead><tr><th>Format</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>General and individual PDFs</td><td>View and print summaries and details for the period.</td></tr>
+<tr><td>Excel (.xlsx)</td><td>View and analyze data in spreadsheets.</td></tr>
+<tr><td>Weekly signature sheet (PDF)</td><td>Review weekly working hours and retain a document for signature where applicable.</td></tr>
+<tr><td>Attendance CSV</td><td>Included in the inspection ZIP package for the Mexico profile. There is no standalone CSV export button.</td></tr>
+<tr><td>Inspection ZIP</td><td>Available in the Mexico profile. Contains general and individual PDFs, Excel, attendance CSV and documentation, original imported files and a description of its scope. The International profile does not include this package.</td></tr>
+</tbody></table></div>
+<p>Calculations show regular and overtime hours, lateness, meal breaks, attendance exceptions and other categories according to the settings and profile. For incomplete shifts or records crossing midnight, review the details before using the information for administrative purposes.</p>
+<p>Administrative reports, exports and printing require an active subscription or valid entitlement, even for earlier periods. Historical records are retained when a plan expires. Employee mode retains the corresponding personal report and viewing functions.</p>
+<p>CSV and PDF formats can help prepare documentation for review or inspection. Check the specific data, required period and applicable obligations. A document generated by the app does not by itself guarantee compliance with all legal requirements.</p>
+
+<h2 id="verificador">11. SHA-256 verifier</h2>
+<p>In <strong>Reports → Verifier</strong>, use the file or code required by the available verification procedure.</p>
+<ul>
+<li>Signed transfer files <code>.jornaclave</code> and <code>.checaya</code> allow integrity and origin checks using supported cryptographic mechanisms.</li>
+<li>For PDF, Excel and CSV, the verifier can compare the recognized codes and document information against records available in Supervisor mode.</li>
+<li>If the file does not contain a readable code, use the report's 64-character SHA-256 hash or retain and verify the corresponding original files.</li>
+</ul>
+<p>Interpret verification results according to the file type and the check actually performed. Matching a reference code does not by itself authenticate all content surrounding that code. Technical integrity verification is not a substitute for an audit.</p>
+
+<h2 id="perfiles">12. Regional profiles</h2>
+<p>When setting up your business, confirm the appropriate profile. The business's regional profile determines working-hour references, documentation and reports. The time zone is tied to the business. Traveling or changing the device language does not automatically change the business's rules or time zone.</p>
+<div class="tabla-wrap"><table>
+<thead><tr><th>Aspect</th><th>Mexico</th><th>International</th></tr></thead>
+<tbody>
+<tr><td>Reference weekly working hours</td><td>Mexican reference with gradual annual adjustments.</td><td>40 hours by default, adjustable to each country's needs and rules.</td></tr>
+<tr><td>Overtime</td><td>Mexican double- and triple-rate overtime categories where applicable.</td><td>General classification without automatically applying Mexican categories.</td></tr>
+<tr><td>Public holidays</td><td>Reference and custom holidays.</td><td>Configurable list for each country and business.</td></tr>
+<tr><td>Data and documentation</td><td>Mexican fields and documents where applicable.</td><td>Omits fields and documents specific to Mexico.</td></tr>
+<tr><td>Reports</td><td>Documentation and reports adapted to the Mexico profile.</td><td>Reports without fields exclusive to the Mexico profile.</td></tr>
+</tbody></table></div>
+<h3>Gradual working-hour reference in Mexico</h3>
+<p>The app's planned weekly reference adjusts by year: 48 hours in 2026, 46 in 2027, 44 in 2028, 42 in 2029 and 40 in 2030. Review your business's schedule settings and the rules specific to its activities.</p>
+<p>The International profile allows the business to set its own weekly working hours and holidays. JornaClave can be used with the International profile in countries where it is available through Google Play. Profiles are configuration references and do not in themselves determine each employer's obligations.</p>
+
+<h2 id="planes">13. Plans and subscriptions</h2>
+<p>JornaClave offers six monthly and annual plans for Supervisor mode, based on active employees and fixed time clocks included. Check available options from <strong>My plan</strong> or directly in Google Play.</p>
+<div class="tabla-wrap"><table>
+<thead><tr><th>Plan</th><th>Employees</th><th>Time clocks</th><th>Monthly (MXN)</th><th>Regular annual (MXN)</th><th>First year 50% off*</th></tr></thead>
+<tbody>
+<tr><td>Micro</td><td>5</td><td>1</td><td>$75</td><td>$750</td><td>$375</td></tr>
+<tr><td>10</td><td>10</td><td>1</td><td>$99</td><td>$990</td><td>$495</td></tr>
+<tr><td>20</td><td>20</td><td>2</td><td>$149</td><td>$1,490</td><td>$745</td></tr>
+<tr><td>50</td><td>50</td><td>5</td><td>$299</td><td>$2,990</td><td>$1,495</td></tr>
+<tr><td>100</td><td>100</td><td>10</td><td>$499</td><td>$4,990</td><td>$2,495</td></tr>
+<tr><td>300</td><td>300</td><td>30</td><td>$1,199</td><td>$11,990</td><td>$5,995</td></tr>
+</tbody></table></div>
+<p>Reference prices in Mexican pesos, including VAT. *Reference prices with the 50% discount for the first annual term, planned for January 1–June 30, 2027, subject to availability and eligibility in Google Play. The prices, taxes, currency, eligibility and conditions displayed by Google Play at purchase prevail. Subsequent renewals follow the subscription's applicable price and terms.</p>
+<h3>Free trial and subscription</h3>
+<ul>
+<li>The 20-day free trial is available to eligible new customers when offered by Google Play. Check the trial length, next charge date, subsequent price and terms before accepting.</li>
+<li>There is no permanent free plan. After the trial ends, you need an active subscription to continue using administrative features subject to your plan.</li>
+<li>In <strong>My plan</strong>, select monthly or annual billing and the plan that covers your staff. Complete the purchase in Google Play.</li>
+<li>A pending or declined purchase does not by itself activate a new plan. If payment has already been completed but is not reflected, check your Google Play account and use <strong>Restore subscription</strong>.</li>
+</ul>
+<h3>Plan changes, renewal and cancellation</h3>
+<p>Google Play manages charges and renewals. When changing plans, review the price, billing adjustments and effective date. An upgrade may take effect immediately and a downgrade may be scheduled, depending on the transaction terms. The app updates the effective entitlement when Google Play confirms the change.</p>
+<p>You can manage or cancel renewal in Google Play. A canceled subscription may retain access until the already granted period ends. Refunds, revocations, declined payments and grace periods are reflected according to the status confirmed by Google Play.</p>
+<h3>What happens if the plan expires or you do not have an active subscription?</h3>
+<blockquote><p><strong>Your data is not deleted when your plan expires.</strong> Existing employees and time clocks can continue recording clock-ins and clock-outs. The supervisor retains access to record viewing, imports, the Verifier and encrypted backups. New enrollments, reactivations, linking or changing phones, managing new attendance exceptions and administrative reports are blocked until a valid entitlement is restored.</p></blockquote>
+<p>This includes generating, exporting and printing administrative reports in PDF, Excel, CSV or ZIP packages, even for historical periods. View and restore your subscription from <strong>My plan</strong> if you need to regain access to these features. Employee personal reports and record viewing retain their own controls.</p>
+<p>Offline, the app uses the last verified license information for as long as it remains valid under the offline policy. When connectivity returns, it checks the purchase status and applies relevant changes. Existing employees' attendance and saved records are retained.</p>
+<h3>Plan capacity</h3>
+<p>If you switch to a smaller plan, you may have more active employees or time clocks than the plan includes. JornaClave retains existing data and displays the capacity overage. You can deactivate employees or unlink devices as appropriate. New enrollments and reactivations are restricted until capacity is available or the plan is upgraded.</p>
+<p>Linked personal employee devices are managed within authorized staff. Each active fixed time clock counts toward the plan's time clock limit.</p>
+
+<h2 id="seguridad">14. Security and privacy</h2>
+<ul>
+<li>Daily operations are stored locally. The business controls when and how to transfer records or share backups.</li>
+<li>Attendance records incorporate cryptographic signing and continuity mechanisms. Authorized corrections preserve the traceability of prior records.</li>
+<li>Applicable backups and linking files are protected by authenticated encryption. Store credentials away from the device they protect.</li>
+<li>PDF, Excel or CSV exports and attachments extracted from backups may contain unencrypted personal information. Share them only with authorized individuals.</li>
+<li>Do not uninstall, reset or repurpose a device without retaining a backup and checking pending transfers.</li>
+<li>See the <a href="privacidad-en.html">Privacy notice</a> and <a href="terminos-en.html">Terms of use</a>. Follow privacy and data protection rules applicable to your business.</li>
+</ul>
+
+<h2 id="problemas">15. Troubleshooting</h2>
+<ul>
+<li><strong>Unable to add another employee or time clock:</strong> check the status and limits in My plan. Verify whether a trial or valid entitlement is active.</li>
+<li><strong>The purchase is not showing:</strong> confirm you are using the Google Play account used for the purchase, connect to the internet and tap Restore subscription. If payment is pending, wait for confirmation.</li>
+<li><strong>Unable to generate reports:</strong> first check that the plan is active. Review dates, available memory and storage, storage permissions and whether required imports have completed.</li>
+<li><strong>Unable to import a file:</strong> check that it belongs to the correct procedure, is complete and comes from the relevant business and device.</li>
+<li><strong>Pending or interrupted import:</strong> open the app, allow recovery and follow available options. Keep the original and avoid incompatible operations while the import is pending.</li>
+<li><strong>File in quarantine:</strong> review the reason and evidence before making an authorized decision.</li>
+<li><strong>Incorrect PIN or expired linking credential:</strong> after 5 incorrect attempts, the relevant lockout may apply. Observe the indicated waiting period and use recovery options or generate a new linking credential.</li>
+<li><strong>GPS or photo unavailable:</strong> check permissions, location signal and camera. Some devices may need an update or restart.</li>
+<li><strong>Unable to save a backup or export:</strong> check free storage and folder permissions. Select an accessible folder and try again. Retain earlier files and verify the save confirmation.</li>
+<li><strong>Older phone or limited memory:</strong> close apps you do not need, safely free storage and use shorter periods for large reports when possible. For intensive administrative work, consider another compatible device.</li>
+<li><strong>No internet:</strong> continue recording attendance in the available mode. Resume external transfers and subscription verification when connectivity returns.</li>
+</ul>
+
+<h2 id="contacto">16. Contact</h2>
+<ul>
+<li><strong>Official website:</strong> <a href="index-en.html">JornaClave website</a></li>
+<li><strong>WhatsApp support:</strong> <a href="https://wa.me/528131754656" target="_blank" rel="noopener">+52 81 3175 4656</a></li>
+<li><strong>Email:</strong> <a href="mailto:jesusoscar76@gmail.com">jesusoscar76@gmail.com</a></li>
+<li><strong>Facebook:</strong> <a href="https://www.facebook.com/JornaClave" target="_blank" rel="noopener">JornaClave</a></li>
+<li><strong>Help center:</strong> <a href="soporte-en.html">Support</a></li>
+<li><strong>Legal documents:</strong> <a href="privacidad-en.html">Privacy notice</a> · <a href="terminos-en.html">Terms of use</a></li>
+</ul>
+<p>When requesting help, specify the device mode, Android version and the displayed message. Avoid sending PINs, recovery codes or backups containing personal data without a secure procedure.</p>
+<div class="acciones"><button type="button" class="btn" onclick="window.print()">Print or save as PDF</button></div>
+</article></main>
+<footer><a href="index-en.html">Home</a><a href="manual-en.html">Manual</a><a href="soporte-en.html">Support</a><a href="privacidad-en.html">Privacy notice</a><a href="terminos-en.html">Terms of use</a><a href="https://wa.me/528131754656" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/JornaClave" target="_blank" rel="noopener">Facebook</a><span>© 2026 JornaClave · Made in Monterrey, Mexico</span></footer>
+<script>
+(function(){
+  var key='jornaclave.web.language';
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('.language-switch a[data-language]');
+    if(a)try{localStorage.setItem(key,a.dataset.language)}catch(_){}
+  });
+})();
+</script></body>
+</html>

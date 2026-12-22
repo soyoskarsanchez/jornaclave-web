@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/favicon.png">
+<title>JornaClave · Easy, secure time tracking</title>
+<meta name="description" content="JornaClave: Android time and attendance tracking for businesses in Mexico and other countries. No continuous internet connection required, with PDF and Excel reports, encrypted backups and customizable schedules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--verde:#16A34A;--verde-claro:#22C55E;--verde-osc:#0A8447;--navy:#121B22;--navy2:#1B2731;--fondo:#F4F7F5;--texto:#0F172A;--gris:#5B6B78;--naranja:#F97316;--borde:#E3E8E5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;color:var(--texto);background:#fff;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:rgba(18,27,34,.96);backdrop-filter:blur(6px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:22px}
+.marca img{width:38px;height:38px;border-radius:10px}
+.marca span b{color:var(--verde-claro)}
+.links{display:flex;gap:26px;color:#C9D3DA;font-size:15px}
+.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:700;font-size:15px;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-verde{background:linear-gradient(135deg,#28C252,#0A8447);color:#fff}
+.btn-oscuro{background:#000;color:#fff;border:1px solid #2c3a45}
+.btn-oscuro small{display:block;font-size:11px;font-weight:500;color:#9FB0BD;line-height:1.1}
+.btn-oscuro strong{display:block;font-size:17px;line-height:1.2}
+.btn-borde{border:1.5px solid var(--verde);color:var(--verde-osc);background:#fff}
+.hero{background:var(--navy);color:#fff;padding:90px 0 110px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.pill{display:inline-block;background:rgba(34,197,94,.14);color:var(--verde-claro);font-size:13px;font-weight:700;padding:6px 14px;border-radius:999px;margin-bottom:20px}
+h1{font-size:54px;line-height:1.08;font-weight:800;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--verde-claro)}
+.hero p.sub{color:#B8C4CC;font-size:19px;margin:22px 0 32px;max-width:540px}
+.tiendas{display:flex;gap:14px;flex-wrap:wrap}
+.nota{color:#9AAEBB;font-size:13px;margin-top:14px}
+.tel{justify-self:center;width:300px;height:600px;background:#0B1116;border-radius:44px;border:10px solid #26333D;padding:22px 18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.tel .reloj{text-align:center;color:#fff;font-size:58px;font-weight:800;margin-top:24px;letter-spacing:-2px}
+.tel .fecha{text-align:center;color:#8EA0AC;font-size:14px;margin-top:-10px}
+.tel .neg{text-align:center;color:#fff;font-weight:700;font-size:15px;margin-top:10px}
+.tel .b{border-radius:20px;padding:26px 0;text-align:center;font-weight:800;font-size:22px;color:#fff}
+.tel .e{background:var(--verde);margin-top:auto}.tel .s{background:var(--naranja)}
+.tel .ok{background:var(--navy2);border-radius:14px;padding:12px;color:#C9F5D6;font-size:13px;text-align:center}
+section{padding:90px 0;scroll-margin-top:68px}
+h2{font-size:38px;font-weight:800;letter-spacing:-.5px;text-align:center}
+.lead{text-align:center;color:var(--gris);font-size:18px;max-width:680px;margin:14px auto 50px}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.paso{background:var(--fondo);border-radius:20px;padding:30px}
+.num{width:44px;height:44px;border-radius:12px;background:var(--verde);color:#fff;font-weight:800;display:grid;place-items:center;font-size:20px;margin-bottom:16px}
+.paso h3,.f h3{font-size:19px;margin-bottom:6px}
+.paso p,.f p{color:var(--gris);font-size:15px}
+.funciones{background:var(--fondo)}
+.grid-f{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.f{background:#fff;border:1px solid var(--borde);border-radius:18px;padding:26px}
+.ico{width:46px;height:46px;border-radius:12px;background:#E6F7EC;display:grid;place-items:center;margin-bottom:14px}
+.ico svg{width:24px;height:24px;stroke:var(--verde-osc);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.modos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.modo{border-radius:20px;padding:28px;color:#fff;background:var(--navy)}
+.modo .t{font-size:13px;color:var(--verde-claro);font-weight:700}
+.modo h3{font-size:22px;margin:6px 0 8px}
+.modo p{color:#B8C4CC;font-size:15px}
+.precios{background:var(--navy);color:#fff}
+.precios .lead{color:#B8C4CC;margin-bottom:14px}
+.tabla{max-width:760px;margin:0 auto;background:var(--navy2);border-radius:20px;overflow:hidden}
+.fila{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;padding:13px 24px;border-bottom:1px solid #26333D;font-size:15px}
+.fila.enc{background:#0E161C;color:#A8B8C3;font-size:13px;font-weight:700}
+.fila span:not(:first-child){text-align:right}
+.fila .m{font-weight:800;color:var(--verde-claro)}
+.fila .a s{color:#A8B8C3;font-size:13px;margin-right:8px}.fila .a b{font-weight:800;color:var(--verde-claro)}
+.fila .capacidad small{display:block;color:#B8C4CC;font-size:12px;line-height:1.35;margin-top:3px}
+.fila .a{white-space:nowrap}.fila .m{white-space:nowrap}
+.oferta{max-width:760px;margin:22px auto 18px;text-align:center}.oferta .pill{margin-bottom:0;font-size:16px;padding:9px 20px}
+.promo-nota{max-width:760px;margin:16px auto 0;background:var(--navy2);border-left:4px solid var(--verde-claro);border-radius:12px;padding:14px 18px;font-size:14px;color:#C9D3DA;text-align:left}
+@media(max-width:600px){.fila{grid-template-columns:.95fr 1.1fr .85fr 1fr;gap:6px;padding:13px 10px;font-size:12px}.fila.enc{font-size:11px}.fila .a s{display:block;margin:0;font-size:11px}.fila .capacidad small{font-size:10px}.precios .wrap{padding:0 12px}}
+.reglas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1000px;margin:34px auto 0}
+.regla{background:var(--navy2);border-radius:14px;padding:18px;font-size:14px;color:#C9D3DA}
+.regla b{display:block;color:#fff;margin-bottom:4px}
+.asesoria{background:linear-gradient(135deg,#0A8447,#16A34A);color:#fff;border-radius:28px;padding:56px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.asesoria h2{text-align:left;color:#fff}
+.asesoria p{color:#E1F7E8;font-size:17px;margin:14px 0 0}
+.asesoria ul{list-style:none;display:grid;gap:10px}
+.asesoria li{background:rgba(255,255,255,.14);border-radius:12px;padding:12px 16px;font-size:15px}
+.soporte .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card-s{border:1px solid var(--borde);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.card-s p{color:var(--gris);font-size:15px;flex:1}
+.faq{max-width:780px;margin:0 auto}
+details{border-bottom:1px solid var(--borde);padding:18px 4px}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::after{content:"+";color:var(--verde);font-size:22px}
+details[open] summary::after{content:"–"}
+details p{color:var(--gris);margin-top:10px}
+footer{background:var(--navy);color:#8EA0AC;padding:46px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .l{display:flex;gap:22px;flex-wrap:wrap}
+footer a:hover{color:#fff}
+@media(max-width:900px){.hero .wrap,.asesoria{grid-template-columns:1fr}.tel{display:none}.pasos,.grid-f,.modos,.soporte .cards{grid-template-columns:1fr}.reglas{grid-template-columns:1fr 1fr}h1{font-size:40px}.links{display:none}.asesoria{padding:34px}}
+@media(max-width:380px){.nav .btn{font-size:12px;white-space:nowrap}.marca{font-size:18px}.nav{gap:8px}.nav .marca img{width:32px;height:32px}.wrap{padding:0 18px}.reglas{grid-template-columns:1fr}h2{font-size:30px}}
+</style>
+<link rel="canonical" href="https://soyoskarsanchez.github.io/jornaclave-web/index-en.html"><link rel="alternate" hreflang="es" href="https://soyoskarsanchez.github.io/jornaclave-web/index.html"><link rel="alternate" hreflang="en" href="https://soyoskarsanchez.github.io/jornaclave-web/index-en.html"><link rel="alternate" hreflang="x-default" href="https://soyoskarsanchez.github.io/jornaclave-web/index.html"><style>
+.language-switch{display:inline-flex;align-items:center;gap:3px;flex:none;margin:0;border:1px solid #526473;border-radius:10px;padding:3px;color:#C9D3DA;font:700 12px/1.25 Inter,system-ui,sans-serif;white-space:nowrap}
+.language-switch a{display:block;color:#DCE6ED;text-decoration:none;border-radius:6px;padding:7px 9px;margin:0}
+.language-switch a[aria-current="page"]{background:#22C55E;color:#0B2214}
+.language-switch a:hover{background:#344753;color:#fff}
+.language-switch a[aria-current="page"]:hover{background:#22C55E;color:#0B2214}
+.language-switch a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+header .nav,header .w{height:auto;min-height:64px;gap:12px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px}
+header .nav>.btn{white-space:nowrap}
+@media(max-width:900px){header .nav{justify-content:space-between;gap:8px}}
+@media(max-width:620px){header .nav>.btn{display:none}.language-switch a{padding:7px 9px}}
+@media print{.language-switch{display:none!important}}
+</style></head>
+<body>
+<header><div class="wrap nav">
+ <a class="marca" href="#"><img src="img/logo.png" alt="JornaClave"><span>Jorna<b>Clave</b></span></a>
+ <nav class="links" aria-label="Main navigation"><a href="#como">How it works</a><a href="#funciones">Features</a><a href="#precios">Pricing</a><a href="#soporte">Support</a></nav>
+ <div class="language-switch" role="group" aria-label="Choose language"><a href="index.html" hreflang="es" lang="es" data-language="es" aria-label="Español" title="Español">ES</a><a href="index-en.html" hreflang="en" lang="en" data-language="en" aria-label="English" title="English" aria-current="page">EN</a></div><a class="btn btn-verde" href="https://play.google.com/store/apps/details?id=com.soyoskarsanchez.checaya" target="_blank" rel="noopener" style="padding:10px 18px">View on Google Play</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+ <div>
+  <span class="pill">Time and attendance for businesses and teams</span>
+  <h1>Track when your team clocks in and out, <em>easily and securely.</em></h1>
+  <p class="sub">JornaClave turns an Android phone or tablet into your business's time clock. Track working hours without a continuous internet connection, organize schedules and create reports to manage your workforce in Mexico and other countries.</p>
+  <div class="tiendas">
+   <a class="btn btn-oscuro" href="https://play.google.com/store/apps/details?id=com.soyoskarsanchez.checaya" target="_blank" rel="noopener" aria-label="View JornaClave on Google Play">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#22C55E" aria-hidden="true"><path d="M4 2.5v19l10-9.5L4 2.5zm11.2 10.6l2.6 2.5-11.3 6.3 8.7-8.8zm0-2.2L6.5 2.1l11.3 6.3-2.6 2.5zm3.9 1.1l-2.4 2.3-2.6-2.5 2.6-2.5 2.4 1.4c.7.4.7.9 0 1.3z"></path></svg>
+    <span><small>View on</small><strong>Google Play</strong></span></a>
+  </div>
+  <p class="nota">For compatible devices running Android 7.0 or later. Availability depends on the official launch and your country in Google Play.</p>
+ </div>
+ <div class="tel" aria-label="Sample time clock screen">
+  <div class="neg">Taller San José · Clock in</div>
+  <div class="reloj">08:02</div>
+  <div class="fecha">Monday, January 4</div>
+  <div class="ok">✓ Clock-in recorded — Juan Pérez</div>
+  <div class="b e">CLOCK IN</div>
+  <div class="b s">CLOCK OUT</div>
+ </div>
+</div></section>
+
+<section id="como"><div class="wrap">
+ <h2>It's this simple</h2>
+ <p class="lead">Make use of compatible Android devices you already have. Records are stored on your business's devices and can be transferred to the supervisor whenever needed.</p>
+ <div class="pasos">
+  <div class="paso"><div class="num">1</div><h3>Set up your team</h3><p>Set up your business, choose the right plan and add employees with their PINs and work schedules.</p></div>
+  <div class="paso"><div class="num">2</div><h3>Your employees clock in and out</h3><p>With a PIN or QR badge on a fixed time clock, or from their linked phone when working in the field.</p></div>
+  <div class="paso"><div class="num">3</div><h3>Get your reports</h3><p>Collect records and generate PDF and Excel reports to review schedules, attendance, attendance exceptions and hours worked.</p></div>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <div class="modos">
+  <div class="modo"><span class="t">For owners or managers</span><h3>Supervisor</h3><p>Manage employees, schedules, attendance exceptions and reports. The supervisor can also use their device as one of the plan's time clocks.</p></div>
+  <div class="modo"><span class="t">For workplaces</span><h3>Fixed time clock</h3><p>Use a compatible tablet or phone, including one you already own. Clock in and out with a PIN or QR badge and pin the app to the screen on supported devices.</p></div>
+  <div class="modo"><span class="t">For field work</span><h3>Employee</h3><p>Clock in and out from an authorized phone. When requested, location is obtained at the time of the punch, without continuous tracking.</p></div>
+ </div>
+</div></section>
+
+<section id="funciones" class="funciones"><div class="wrap">
+ <h2>Everything your business needs</h2>
+ <p class="lead">For shops, workshops, restaurants, clinics, service providers, businesses with field employees and companies with up to 300 employees. Customizable working hours for operations in Mexico and other countries.</p>
+ <div class="grid-f">
+  <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg></div><h3>Record integrity</h3><p>Records are protected with cryptographic signatures. Authorized corrections retain their traceability.</p></div>
+  <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.8a15 15 0 0 1 20 0"></path><path d="M5 12.5a10 10 0 0 1 14 0"></path><line x1="3" y1="3" x2="21" y2="21"></line></svg></div><h3>Works offline</h3><p>Record attendance even without a signal. Data is stored locally and can be backed up and transferred.</p></div>
+  <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></div><h3>Location at clock-in and clock-out</h3><p>Configure location policies and work sites. Review alerts for punches outside the permitted radius or potentially simulated locations.</p></div>
+  <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path><circle cx="10" cy="7" r="4"></circle><path d="M21 21v-2a4 4 0 0 0-3-3.9"></path></svg></div><h3>No one needs to buy a phone</h3><p>Employees without a phone can clock in and out on a shared device, or have their attendance recorded by the supervisor or an authorized coworker.</p></div>
+  <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg></div><h3>Reports and documentation</h3><p>PDF, Excel, hours worked and weekly timesheets. The Mexico profile includes an inspection ZIP package with CSV listings and original files.</p></div>
+  <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg></div><h3>No fingerprints for attendance and no ads</h3><p>Attendance is recorded using PIN or QR identification. The business manages photographs and permissions according to its settings.</p></div>
+ </div>
+</div></section>
+
+<section id="precios" class="precios"><div class="wrap">
+ <h2>Straightforward pricing, no fine print</h2>
+ <p class="lead">Your business subscribes based on the capacity it needs. Get a 20-day free trial on Google Play if you are an eligible new subscriber.</p>
+ <p class="nota" style="text-align:center;max-width:760px;margin:0 auto">The trial is offered when subscribing if Google Play confirms eligibility. Review the price and the next billing date before accepting. There is no permanent free plan.</p>
+ <p class="nota" style="text-align:center;margin-top:12px;font-weight:700">Reference prices in Mexican pesos (MXN), not US dollars.</p><div class="oferta"><span class="pill">Launch offer: 50% off the first year of an annual plan*</span></div>
+ <div class="tabla" id="tabla" role="table" aria-label="Plans and reference prices in Mexican pesos">
+ <div class="fila enc" role="row"><span role="columnheader">Plan</span><span role="columnheader">Capacity</span><span role="columnheader">Monthly</span><span role="columnheader">Annual*</span></div>
+ <div class="fila" role="row"><span role="cell">Micro Plan</span><span class="capacidad" role="cell">Up to 5<small>1 time clock</small></span><span class="m" role="cell">$75</span><span class="a" role="cell"><s>$750</s><b>$375</b></span></div>
+ <div class="fila" role="row"><span role="cell">Plan 10</span><span class="capacidad" role="cell">Up to 10<small>1 time clock</small></span><span class="m" role="cell">$99</span><span class="a" role="cell"><s>$990</s><b>$495</b></span></div>
+ <div class="fila" role="row"><span role="cell">Plan 20</span><span class="capacidad" role="cell">Up to 20<small>2 time clocks</small></span><span class="m" role="cell">$149</span><span class="a" role="cell"><s>$1,490</s><b>$745</b></span></div>
+ <div class="fila" role="row"><span role="cell">Plan 50</span><span class="capacidad" role="cell">Up to 50<small>5 time clocks</small></span><span class="m" role="cell">$299</span><span class="a" role="cell"><s>$2,990</s><b>$1,495</b></span></div>
+ <div class="fila" role="row"><span role="cell">Plan 100</span><span class="capacidad" role="cell">Up to 100<small>10 time clocks</small></span><span class="m" role="cell">$499</span><span class="a" role="cell"><s>$4,990</s><b>$2,495</b></span></div>
+ <div class="fila" role="row"><span role="cell">Plan 300</span><span class="capacidad" role="cell">Up to 300<small>30 time clocks</small></span><span class="m" role="cell">$1,199</span><span class="a" role="cell"><s>$11,990</s><b>$5,995</b></span></div>
+ </div>
+ <p class="nota" style="text-align:center;margin-top:14px;max-width:760px;margin-left:auto;margin-right:auto">Reference prices in Mexican pesos (MXN), including Mexican VAT. Capacity is based on active employees and fixed time clocks. The regular annual price equals ten monthly payments. In other countries, Google Play displays available local prices and currencies.</p>
+ <p class="promo-nota"><b style="color:#fff">*Launch promotion:</b> 50% off the regular annual price for the first year, planned for January 1 through June 30, 2027. Subject to official launch, availability and eligibility on Google Play. Crossed-out amounts are the reference regular annual prices. New annual subscriptions after the promotion and renewals after the promotional first year are charged at the applicable regular price. Monthly plans retain their regular price. Google Play displays the final terms and manages auto-renewal unless canceled.</p>
+ <div class="reglas">
+  <div class="regla"><b>No separate employee subscription</b>The business purchases the plan. Employees and time clocks do not pay for separate subscriptions.</div>
+  <div class="regla"><b>Flexible plans</b>Upgrade or downgrade your plan according to your needs and the change terms confirmed by Google Play.</div>
+  <div class="regla"><b>Multiple time clocks</b>Use the shared devices included in your plan. Check your employee and time clock capacity in My plan.</div>
+  <div class="regla"><b>Keep your records</b>Without an active subscription, existing employees can continue clocking in and out. New enrollments and administrative reports are blocked until an active entitlement is restored.</div>
+ </div>
+</div></section>
+
+<section id="prueba"><div class="wrap">
+ <div class="asesoria" id="asesoria">
+  <div>
+   <h2>Need personalized guidance?</h2>
+   <p><strong>Personalized assistance in Monterrey and its metropolitan area.</strong></p>
+   <p>Need help implementing JornaClave at your company? We offer personalized assistance to answer your questions and help you set up your business's attendance system.</p>
+   <div class="tiendas" style="margin-top:26px">
+    <a class="btn btn-borde" href="https://wa.me/528131754656" target="_blank" rel="noopener">Contact us on WhatsApp</a>
+    <a class="btn btn-borde" href="https://www.facebook.com/JornaClave" target="_blank" rel="noopener">Message us on Facebook</a>
+   </div>
+   <p>WhatsApp: +52 81 3175 4656</p>
+  </div>
+  <ul><li>Guidance on implementing JornaClave</li><li>Help choosing the right plan</li><li>Employee and time clock setup</li><li>By appointment in Monterrey and its metropolitan area</li></ul>
+ </div>
+</div></section>
+
+<section id="soporte" class="soporte" style="background:var(--fondo)"><div class="wrap">
+ <h2>Help and support</h2>
+ <p class="lead">We're here to help you get JornaClave working for your business.</p>
+ <div class="cards">
+  <div class="card-s"><h3>User manual</h3><p>Step-by-step guide for supervisors, time clock operators and employees. Print it or save it as a PDF.</p><a class="btn btn-verde" href="manual-en.html">View manual</a></div>
+  <div class="card-s"><h3>Contact us</h3><p>Having an issue or a question? Tell us what happened and we'll get back to you.</p><a class="btn btn-verde" href="soporte-en.html">Go to support</a></div>
+  <div class="card-s"><h3>Facebook</h3><p>Updates, tips and direct messages.</p><a class="btn btn-borde" href="https://www.facebook.com/JornaClave" target="_blank" rel="noopener">Visit our page</a></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>Frequently asked questions</h2>
+ <div class="faq" style="margin-top:40px">
+  <details><summary>Do I need internet access?</summary><p>Not to record attendance. A connection is required when downloading the app, purchasing, restoring or verifying a subscription and using external services to transfer files. Records are stored locally.</p></details>
+  <details><summary>Do I have to buy a time clock?</summary><p>You can use a compatible Android phone or tablet, including one you already own. Check device compatibility on Google Play.</p></details>
+  <details><summary>Do my employees have to pay?</summary><p>The business purchases a subscription based on the required capacity. Linked employees and time clocks do not pay separately.</p></details>
+  <details><summary>Can I try JornaClave for free?</summary><p>Google Play may offer a free 20-day trial to eligible new subscribers. Review the subscription terms and next billing date. If you cancel before the trial ends, Google Play applies the relevant cancellation terms. There is no permanent free plan.</p></details>
+  <details><summary>What happens if my plan expires?</summary><p>Existing employees, time clocks and records are retained. Clocking in and out can continue. New enrollments, reactivations, and generating, exporting or printing administrative reports are blocked while you do not have an active entitlement. You can regain these features by purchasing or restoring a subscription.</p></details>
+  <details><summary>Can JornaClave help me prepare electronic working-time records?</summary><p>JornaClave organizes attendance and schedules, protects record integrity and provides PDF and Excel reports. With the Mexico profile, you can create an inspection ZIP package that includes CSV listings and documentation. Ask your adviser about the requirements, deadlines and data applicable to your country and activity. The app does not by itself guarantee legal compliance.</p></details>
+  <details><summary>Can I use JornaClave outside Mexico?</summary><p>The International profile lets you configure weekly working hours and holidays without automatically applying Mexico-specific reference settings. Subscription and availability depend on Google Play in your country.</p></details>
+  <details><summary>Do you track my employees?</summary><p>Location is obtained when an attendance punch is recorded, where required by the configured rules. JornaClave does not continuously track employees' movements.</p></details>
+  <details><summary>What happens if I lose my phone?</summary><p>You can recover the information contained in an external encrypted backup using valid credentials to open it. Keep frequent copies off the phone. Records created after the last backup or not transferred may be missing from recovery.</p></details>
+ <details><summary>Can I use JornaClave in English?</summary><p>The bilingual app update allows each device to use English or Spanish and lets you choose a report language without changing the regional profile of the business. Check Google Play for availability of the bilingual update in your country.</p></details></div>
+</div></section>
+
+<footer><div class="wrap">
+ <a class="marca" href="#" style="font-size:18px"><img src="img/logo.png" alt="" style="width:30px;height:30px"><span>Jorna<b style="color:var(--verde-claro)">Clave</b></span></a>
+ <div class="l"><a href="privacidad-en.html">Privacy notice</a><a href="terminos-en.html">Terms of use</a><a href="manual-en.html">Manual</a><a href="soporte-en.html">Support</a><a href="https://www.facebook.com/JornaClave" target="_blank" rel="noopener">Facebook</a></div>
+ <span>© 2026 JornaClave · Made in Monterrey, Mexico</span>
+</div></footer>
+<script>
+(function(){
+  var key='jornaclave.web.language';
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('.language-switch a[data-language]');
+    if(a)try{localStorage.setItem(key,a.dataset.language)}catch(_){}
+  });
+})();
+</script></body>
+</html>
