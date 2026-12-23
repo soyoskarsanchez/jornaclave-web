@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="img/favicon.png">
 <title>JornaClave · Registro de jornada fácil y seguro</title>
-<meta name="description" content="JornaClave: registro de jornada y asistencia en Android para negocios de México y otros países. Sin internet obligatorio, con reportes PDF y Excel, respaldos cifrados y horarios configurables.">
+<meta name="description" content="JornaClave: registro de jornada y asistencia en Android para negocios de México y otros países. Sin internet obligatorio, con reportes PDF y Excel, respaldos cifrados, horarios configurables e importación masiva de empleados.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
 <style>
@@ -97,6 +97,13 @@ footer .l{display:flex;gap:22px;flex-wrap:wrap}
 footer a:hover{color:#fff}
 @media(max-width:900px){.hero .wrap,.asesoria{grid-template-columns:1fr}.tel{display:none}.pasos,.grid-f,.modos,.soporte .cards{grid-template-columns:1fr}.reglas{grid-template-columns:1fr 1fr}h1{font-size:40px}.links{display:none}.asesoria{padding:34px}}
 @media(max-width:380px){.nav .btn{font-size:12px;white-space:nowrap}.marca{font-size:18px}.nav{gap:8px}.nav .marca img{width:32px;height:32px}.wrap{padding:0 18px}.reglas{grid-template-columns:1fr}h2{font-size:30px}}
+
+.importacion-masiva{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:white;margin-top:18px;border:1px solid var(--borde);border-radius:18px;padding:28px}
+.importacion-masiva h3{font-size:clamp(20px,2.6vw,27px);line-height:1.25;margin:5px 0 10px}
+.importacion-masiva p{color:var(--gris);font-size:15px;max-width:760px}
+.importacion-masiva .etiqueta{color:var(--verde-osc);font-weight:700;font-size:13px}
+.importacion-masiva .disponibilidad{font-size:13px;margin-top:12px}
+@media(max-width:720px){.importacion-masiva{grid-template-columns:1fr;padding:24px;gap:16px}.importacion-masiva .btn{justify-self:start}}
 </style>
 <link rel="canonical" href="https://soyoskarsanchez.github.io/jornaclave-web/index.html"><link rel="alternate" hreflang="es" href="https://soyoskarsanchez.github.io/jornaclave-web/index.html"><link rel="alternate" hreflang="en" href="https://soyoskarsanchez.github.io/jornaclave-web/index-en.html"><link rel="alternate" hreflang="x-default" href="https://soyoskarsanchez.github.io/jornaclave-web/index.html"><style>
 .language-switch{display:inline-flex;align-items:center;gap:3px;flex:none;margin:0;border:1px solid #526473;border-radius:10px;padding:3px;color:#C9D3DA;font:700 12px/1.25 Inter,system-ui,sans-serif;white-space:nowrap}
@@ -153,7 +160,7 @@ header .nav>.btn{white-space:nowrap}
  <h2>Así de simple funciona</h2>
  <p class="lead">Aprovecha los equipos Android compatibles que ya tienes. Los registros se guardan en los dispositivos de tu negocio y puedes transferirlos al supervisor cuando los necesites.</p>
  <div class="pasos">
-  <div class="paso"><div class="num">1</div><h3>Da de alta a tu equipo</h3><p>Configura tu negocio, elige el plan adecuado y agrega empleados con su PIN y los horarios que necesiten.</p></div>
+  <div class="paso"><div class="num">1</div><h3>Da de alta a tu equipo</h3><p>Configura tu negocio, elige el plan adecuado y agrega empleados. También puedes cargar tu plantilla Excel o CSV y preparar los PIN personales después.</p></div>
   <div class="paso"><div class="num">2</div><h3>Tus empleados checan</h3><p>Con PIN o gafete QR en un checador fijo, o desde su celular vinculado cuando trabajan en campo.</p></div>
   <div class="paso"><div class="num">3</div><h3>Recibes tus reportes</h3><p>Reúne los registros y genera PDF y Excel para revisar horarios, asistencias, incidencias y tiempos trabajados.</p></div>
  </div>
@@ -177,6 +184,15 @@ header .nav>.btn{white-space:nowrap}
   <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path><circle cx="10" cy="7" r="4"></circle><path d="M21 21v-2a4 4 0 0 0-3-3.9"></path></svg></div><h3>Nadie necesita comprar un celular</h3><p>Quien no tiene celular puede checar en el equipo compartido o mediante el registro autorizado por el supervisor o un compañero habilitado.</p></div>
   <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg></div><h3>Reportes y documentación</h3><p>PDF, Excel, horas trabajadas y hoja semanal. El perfil México incluye un paquete ZIP para inspección con listados CSV y archivos originales.</p></div>
   <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg></div><h3>Sin huella para checar y sin anuncios</h3><p>El registro de asistencia utiliza identificación por PIN o QR. El negocio administra las fotografías y permisos según su configuración.</p></div>
+ </div>
+ <div class="importacion-masiva" id="importacion-masiva">
+  <div>
+   <p class="etiqueta">Importación masiva de empleados</p>
+   <h3>Da de alta a tu equipo sin capturar empleado por empleado</h3>
+   <p>¿Tienes tu listado en Excel? Genera una plantilla adaptada a los horarios y turnos de tu negocio, copia los datos necesarios e importa el archivo. Conserva la numeración de tu empresa o deja que JornaClave la asigne. Revisa los datos antes de guardar y activa los PIN en una sesión supervisada, sin distribuir códigos de activación individuales para el checador.</p>
+   <p class="disponibilidad">Para equipos de hasta 300 empleados, según la capacidad del plan.</p>
+  </div>
+  <a class="btn btn-verde" href="manual.html#importacion-empleados">Cómo importar empleados</a>
  </div>
 </div></section>
 
@@ -214,7 +230,7 @@ header .nav>.btn{white-space:nowrap}
     <a class="btn btn-borde" href="https://wa.me/528131754656" target="_blank" rel="noopener">Contáctanos por WhatsApp</a>
     <a class="btn btn-borde" href="https://www.facebook.com/JornaClave" target="_blank" rel="noopener">Escríbenos por Facebook</a>
    </div>
-   <p>WhatsApp: +52 81 3175 4656</p>
+   
   </div>
   <ul><li>Orientación para implementar JornaClave</li><li>Ayuda para elegir el plan adecuado</li><li>Configuración de empleados y checadores</li><li>Atención previa cita en Monterrey y área metropolitana</li></ul>
  </div>
@@ -235,6 +251,7 @@ header .nav>.btn{white-space:nowrap}
  <div class="faq" style="margin-top:40px">
   <details><summary>¿Necesito internet?</summary><p>No para registrar la asistencia. Se requiere conexión cuando descargas la app, contratas, restauras o verificas una suscripción y cuando utilizas servicios externos para transferir archivos. Los registros se almacenan localmente.</p></details>
   <details><summary>¿Tengo que comprar un reloj checador?</summary><p>Puedes usar un celular o tableta Android compatible, incluso uno que ya tengas. Consulta la compatibilidad de tu dispositivo en Google Play.</p></details>
+  <details><summary>¿Tengo que registrar a cada empleado por separado?</summary><p>Con la importación masiva puedes importar un archivo Excel o CSV, revisar su contenido y agregar al personal de acuerdo con la capacidad de tu plan. Los trabajadores de Fijo y Ambos establecen su PIN en el checador autorizado durante una sesión supervisada; los de Campo, durante la vinculación autorizada de su celular. También puedes exportar el directorio de empleados.</p></details>
   <details><summary>¿Mis empleados pagan?</summary><p>El negocio contrata la suscripción según la capacidad necesaria. Los empleados y checadores vinculados no pagan por separado.</p></details>
   <details><summary>¿Puedo probar JornaClave gratis?</summary><p>Google Play puede ofrecer 20 días gratuitos a nuevos suscriptores elegibles. Revisa las condiciones de contratación y la fecha del siguiente cargo. Si cancelas antes de que termine la prueba, Google Play aplica las condiciones de cancelación correspondientes. No hay un plan gratuito permanente.</p></details>
   <details><summary>¿Qué pasa si vence mi plan?</summary><p>Se conservan los empleados, los checadores y los registros existentes. Las checadas pueden continuar. Las altas, reactivaciones y la generación, exportación e impresión de reportes administrativos quedan bloqueadas mientras no tengas un derecho vigente. Puedes recuperar estas funciones contratando o restaurando la suscripción.</p></details>
@@ -242,7 +259,7 @@ header .nav>.btn{white-space:nowrap}
   <details><summary>¿Puedo utilizar JornaClave fuera de México?</summary><p>El perfil Internacional permite configurar la jornada semanal y los días festivos sin aplicar automáticamente las referencias exclusivas de México. La contratación y disponibilidad dependen de Google Play en tu país.</p></details>
   <details><summary>¿Rastrean a mis empleados?</summary><p>La ubicación se obtiene al checar cuando corresponde según las reglas configuradas. JornaClave no rastrea continuamente los desplazamientos del personal.</p></details>
   <details><summary>¿Qué pasa si pierdo mi celular?</summary><p>Puedes recuperar la información contenida en un respaldo cifrado externo con las credenciales válidas para abrirlo. Guarda copias frecuentes fuera del celular. Los registros creados después del último respaldo o no transferidos pueden faltar en la recuperación.</p></details>
- <details><summary>¿Puedo usar JornaClave en inglés?</summary><p>La actualización bilingüe permite utilizar español o inglés en cada dispositivo y elegir el idioma de los reportes sin cambiar el perfil regional del negocio. Consulta en Google Play la disponibilidad de la actualización bilingüe en tu país.</p></details></div>
+ <details><summary>¿Puedo usar JornaClave en inglés?</summary><p>JornaClave permite utilizar español o inglés en cada dispositivo y elegir el idioma de los reportes sin cambiar el perfil regional del negocio.</p></details></div>
 </div></section>
 
 <footer><div class="wrap">

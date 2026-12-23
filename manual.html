@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manual de uso · JornaClave</title>
-<meta name="description" content="Manual de uso de JornaClave: registro de jornada, configuración, transferencias, reportes, respaldos y suscripciones.">
+<meta name="description" content="Manual de uso de JornaClave: registro de jornada, configuración, importación masiva de empleados, activación de PIN, transferencias, reportes, respaldos y suscripciones.">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
@@ -33,6 +33,9 @@ th{background:#F1F6F3;color:var(--navy);font-weight:700}
 footer{max-width:860px;margin:0 auto 40px;padding:0 20px;color:var(--gris);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--gris)}
 @media(max-width:600px){nav{display:none}article{padding:24px 18px}h1{font-size:26px}}
 @media print{header,footer,.acciones,.indice{display:none}body{background:#fff}main{margin:0;max-width:none;padding:0}article{border:0;padding:0}a{color:inherit;text-decoration:none}h2,h3{break-after:avoid}tr{break-inside:avoid}.tabla-wrap{overflow:visible}table{font-size:11px}th,td{padding:5px}}
+
+h4{font-size:16px;margin:18px 0 6px;color:var(--navy)}
+@media print{h4{break-after:avoid}}
 </style>
 <link rel="canonical" href="https://soyoskarsanchez.github.io/jornaclave-web/manual.html"><link rel="alternate" hreflang="es" href="https://soyoskarsanchez.github.io/jornaclave-web/manual.html"><link rel="alternate" hreflang="en" href="https://soyoskarsanchez.github.io/jornaclave-web/manual-en.html"><link rel="alternate" hreflang="x-default" href="https://soyoskarsanchez.github.io/jornaclave-web/manual.html"><style>
 .language-switch{display:inline-flex;align-items:center;gap:3px;flex:none;margin:0;border:1px solid #526473;border-radius:10px;padding:3px;color:#C9D3DA;font:700 12px/1.25 Inter,system-ui,sans-serif;white-space:nowrap}
@@ -59,7 +62,7 @@ header .nav>.btn{white-space:nowrap}
 <ol class="indice-grid">
 <li><a href="#introduccion">1. Introducción y modos</a></li>
 <li><a href="#configuracion">2. Configuración inicial</a></li>
-<li><a href="#empleados">3. Empleados</a></li>
+<li><a href="#empleados">3. Empleados e importación masiva</a></li>
 <li><a href="#supervisor">4. Modo Supervisor</a></li>
 <li><a href="#checador">5. Checador fijo y kiosco</a></li>
 <li><a href="#empleado">6. Modo Empleado y trabajo de campo</a></li>
@@ -73,7 +76,7 @@ header .nav>.btn{white-space:nowrap}
 <li><a href="#seguridad">14. Seguridad y privacidad</a></li>
 <li><a href="#problemas">15. Solución de problemas</a></li>
 <li><a href="#contacto">16. Contacto</a></li>
-</ol></div>
+</ol><p style="font-size:14px;margin:12px 0 0"><a href="#importacion-empleados">Importación masiva</a> · <a href="#activacion-pin">Activar PIN</a> · <a href="#activacion-campo">Personal de Campo</a></p></div>
 
 <h2 id="introduccion">1. Introducción y los 3 modos</h2>
 <p>JornaClave registra entradas, salidas y tiempos de comida en celulares y tabletas Android compatibles. Los registros se guardan en el dispositivo y pueden transferirse entre equipos. No se requiere una conexión permanente a internet para checar.</p>
@@ -97,13 +100,33 @@ header .nav>.btn{white-space:nowrap}
 <li>Da de alta al personal y prepara los equipos que utilizará el negocio. Haz un respaldo antes de iniciar operaciones y establece una rutina de copias externas.</li>
 </ol>
 
-<h3>Idioma de la aplicación</h3><p>En la actualización bilingüe de la app, se detecta automáticamente el idioma del dispositivo (español o inglés) o puedes elegirlo manualmente en Ajustes. Cada dispositivo de supervisor, checador o empleado puede utilizar su propio idioma. Cambiar el idioma no modifica el perfil regional, la zona horaria, los horarios ni los registros guardados del negocio. Una vez instalada, la función de idioma opera sin internet. Consulta la disponibilidad de la actualización bilingüe en Google Play.</p><h2 id="empleados">3. Empleados</h2>
+<h3>Idioma de la aplicación</h3><p>JornaClave detecta automáticamente el idioma del dispositivo (español o inglés) o puedes elegirlo manualmente en Ajustes. Cada dispositivo de supervisor, checador o empleado puede utilizar su propio idioma. Cambiar el idioma no modifica el perfil regional, la zona horaria, los horarios ni los registros guardados del negocio. Una vez instalada, la función de idioma opera sin internet.</p><h2 id="empleados">3. Empleados</h2>
 <ol>
-<li>Entra a <strong>Empleados → Nuevo empleado</strong> y captura los datos solicitados, incluyendo nombre, puesto y PIN de 4 dígitos.</li>
+<li>Entra a <strong>Empleados → Nuevo empleado</strong> y captura los datos solicitados, incluyendo nombre, puesto y número de empleado cuando corresponda. El trabajador establece su PIN personal de 4 dígitos.</li>
 <li>Elige la modalidad de checada: <strong>Fijo</strong>, <strong>Campo</strong> o <strong>Ambos</strong>, según las necesidades del trabajador.</li>
 <li>Asigna el horario del negocio, turno fijo, personalizado, rotativo programado, rotativo automático o sin horario fijo, según corresponda. Revisa descansos y reglas de comida.</li>
 <li>Guarda la ficha y, si corresponde, genera el gafete QR o vincula el celular del empleado.</li>
 </ol>
+<h3 id="importacion-empleados">Importación masiva de empleados desde Excel o CSV</h3>
+<p>Si tu empresa ya tiene un listado de personal, puedes importarlo sin capturarlo empleado por empleado. Puedes seguir registrando empleados individualmente si lo prefieres.</p>
+<h4>Antes de generar la plantilla</h4>
+<ol>
+<li>Completa la configuración del negocio: zona horaria, jornada, horario general y turnos que utilizarás, políticas de fotografía y GPS, y lugares de trabajo cuando corresponda.</li>
+<li>Revisa <strong>Mi plan</strong> para disponer de un derecho vigente y capacidad suficiente para las nuevas altas.</li>
+<li>En <strong>Empleados → Importación masiva</strong>, sigue los avisos de configuración pendiente. Prepara los checadores que utilizarán los trabajadores de Fijo y Ambos.</li>
+</ol>
+<h4>Descargar, llenar e importar</h4>
+<ol>
+<li>Elige cómo manejar los números de empleado: conservar los que tu empresa ya utiliza, asignarlos automáticamente en orden alfabético, asignarlos según el orden del archivo o definirlos manualmente. Si conservas la numeración existente, usa texto para mantener ceros iniciales y números alfanuméricos (por ejemplo, <code>0001</code> o <code>NT-005</code>).</li>
+<li>Descarga la plantilla Excel generada desde la aplicación. Sus opciones de modalidad y horario se adaptan a tu negocio. Utiliza la hoja de instrucciones y las listas de opciones; no uses una plantilla de otra empresa sin revisar que sus horarios coincidan.</li>
+<li>Copia únicamente los datos necesarios de tu listado existente en las columnas de la plantilla: número de empleado, nombre completo, puesto, modalidad y horario. Para la modalidad elige <strong>Fijo</strong>, <strong>Campo</strong> o <strong>Ambos</strong>. Para el horario elige las opciones disponibles en la plantilla. No incluyas PIN ni contraseñas.</li>
+<li>Guarda el Excel (<code>.xlsx</code>) o prepara un CSV con los campos correspondientes. Selecciona el archivo en Importación masiva, revisa la correspondencia de columnas cuando se solicite y comprueba las filas en la vista previa. Corrige datos faltantes, horarios inválidos, números repetidos o coincidencias antes de confirmar.</li>
+<li>Asigna un único checador autorizado a los empleados de Fijo y Ambos. Puedes hacerlo por lote utilizando un checador fijo vinculado o el checador integrado del supervisor.</li>
+<li>Confirma la importación. La app vuelve a comprobar la capacidad del plan y valida las altas. Revisa el resultado y evita duplicar al personal al volver a importar.</li>
+</ol>
+<p>Los empleados nuevos quedan pendientes de establecer su PIN. Si elegiste horario personalizado o rotativo programado, completa el horario en la ficha del empleado antes de habilitarlo. El personal existente conserva sus datos y PIN.</p>
+<p>En el directorio de empleados puedes filtrar por estado de activación, horario pendiente o revisión según las opciones disponibles. Para conservar o compartir el listado de personal, utiliza la exportación del directorio en Excel o CSV; no contiene PIN ni credenciales de vinculación. Esta exportación no sustituye el respaldo del negocio ni exporta el historial completo de asistencia.</p>
+<p>Continúa con la <a href="#activacion-pin">activación de PIN en el checador</a> para Fijo y Ambos o con la <a href="#activacion-campo">vinculación de personal de Campo</a>.</p>
 <h3>Horarios, ubicación y fotografías</h3>
 <p>El horario rotativo programado se organiza según los turnos asignados; el rotativo automático identifica el turno aplicable con el margen previsto por la configuración. Para turnos nocturnos activa <strong>La salida es al día siguiente</strong> cuando corresponda. Configura la duración de comida, si cuenta como tiempo trabajado, si es obligatorio registrarla y si debe pedirse foto durante la comida.</p>
 <p>Las políticas de ubicación son <strong>Obligatorio en campo</strong>, <strong>Obligatorio siempre</strong> y <strong>Opcional</strong>. Las de fotografía permiten no solicitarla, solicitarla siempre, solo en campo o dejar la decisión al empleado, con la opción adicional de pedir foto durante la comida. Configura estas opciones según tu operación y avisa al personal.</p>
@@ -132,6 +155,18 @@ header .nav>.btn{white-space:nowrap}
 <li>Confirma que la checada se haya guardado correctamente. Si se exige fotografía, permite el acceso a la cámara y completa la captura.</li>
 </ol>
 <p>Las checadas quedan asociadas al dispositivo vinculado y se protegen mediante mecanismos criptográficos. Desde las opciones administrativas autorizadas con PIN se pueden preparar envíos y, cuando el dispositivo lo admite, activar el bloqueo de pantalla en JornaClave.</p>
+<h3 id="activacion-pin">Cómo activar los PIN de empleados importados</h3>
+<p>El empleado de modalidad Fijo o Ambos debe establecer su PIN en el checador que el supervisor le asignó. No necesita correo electrónico, un celular propio ni un código individual de activación para iniciar su registro ahí.</p>
+<ol>
+<li>Distribuye al checador autorizado el personal importado y abre sus opciones administrativas. En el checador integrado del supervisor, utiliza <strong>Abrir checador</strong>.</li>
+<li>Autentícate como supervisor con tu PIN de 6 dígitos y selecciona <strong>Activar PIN de empleados</strong>. Elige 30 minutos, 1 hora (predeterminada) o 2 horas e inicia la sesión.</li>
+<li>Permanece en el checador y verifica presencialmente que cada persona seleccione su propia ficha. El supervisor no tiene que introducir su PIN por cada empleado ni conocer su PIN personal.</li>
+<li>El empleado pulsa <strong>Activar mi PIN</strong>, busca su nombre o número de empleado y elige y confirma su PIN personal de 4 dígitos. Una vez guardado y confirmado, puede registrar una checada inmediatamente en ese mismo equipo. La activación no crea una entrada ni una salida por sí sola.</li>
+<li>Revisa el avance de la sesión y finalízala cuando termine la fila. Si vence el tiempo o se cierra y vuelve a abrir la aplicación, se requiere iniciar una nueva sesión autorizada.</li>
+</ol>
+<blockquote><p>No dejes una sesión de activación abierta sin supervisión presencial: el nombre y el número de empleado no demuestran identidad. No es posible usar este procedimiento para cambiar un PIN ya activo. Un trabajador con horario incompleto, en revisión o asignado a otro checador debe acudir al supervisor.</p></blockquote>
+<p>Para la modalidad Ambos, activa primero el PIN en el checador autorizado. Luego el empleado puede acudir al supervisor para vincular su celular; no establece un segundo PIN independiente.</p>
+<p>Cuando la activación se hace en un checador fijo independiente, envía su archivo de registros <code>.jornaclave</code> al supervisor, impórtalo y distribuye las actualizaciones mediante <strong>Actualizar checadores y celulares</strong>. La activación es inmediata en el equipo que la realizó, pero otros equipos sin conexión no recibirán el PIN hasta aplicar la actualización.</p>
 <blockquote><p>El checador puede seguir registrando asistencias sin internet. Envía sus registros al supervisor periódicamente y conserva una copia hasta comprobar que se hayan importado correctamente. No borres ni reinicies un equipo con registros pendientes de transferir.</p></blockquote>
 
 <h2 id="empleado">6. Modo Empleado y trabajo de campo</h2>
@@ -142,6 +177,14 @@ header .nav>.btn{white-space:nowrap}
 <li>Registra entradas, salidas y comida. Revisa la confirmación y consulta tus horas desde <strong>Mis horas y enviar período</strong>.</li>
 <li>Prepara o comparte el archivo del período para que el supervisor pueda incorporar las checadas a los registros del negocio.</li>
 </ol>
+<h3 id="activacion-campo">Activar personal importado de Campo</h3>
+<p>El trabajador de Campo activa su PIN durante la vinculación autorizada de su celular. No tiene que acudir a un checador fijo ni introducir un segundo código de activación.</p>
+<ol>
+<li>El supervisor prepara la vinculación individual o el paquete cifrado por lote desde Empleados. Verifica la identidad de cada trabajador antes de entregarle sus credenciales. Si utilizas un lote, entrega a cada persona únicamente su propia clave individual y la clave del lote por un medio autorizado y seguro.</li>
+<li>El trabajador abre JornaClave en modo Empleado, importa el archivo de vinculación y sigue las instrucciones para abrir su credencial. Define y confirma su PIN personal de 4 dígitos.</li>
+<li>Al terminar correctamente la vinculación y activación puede registrar sus checadas según las reglas de su negocio. Envía el archivo de activación y registros al supervisor para que confirme la información e incorpore los datos.</li>
+</ol>
+<p>La clave individual del lote protege la credencial de cada trabajador y no es el PIN que usará para checar. No compartas la clave individual de un empleado con sus compañeros.</p>
 <h3>Personal que trabaja fuera de las instalaciones</h3>
 <p>La modalidad Campo está pensada para empleados que utilizan su dispositivo personal autorizado. Si no hay lugares de trabajo activos configurados, las coordenadas disponibles se guardan sin una alerta de fuera de lugar. Si existen lugares activos, una checada fuera del radio queda marcada para revisión sin bloquearse únicamente por estar fuera de la ubicación. La app puede identificar una ubicación aproximada, la última ubicación conocida o señales de ubicación simulada. La falta de GPS obligatorio o una ubicación simulada pueden generar avisos.</p>
 <p>Si el supervisor habilita <strong>Puede checar a compañeros</strong>, el empleado autorizado puede registrar la asistencia de otros trabajadores mediante el procedimiento de identificación de la aplicación. Este permiso se concede de forma individual.</p><p>La ubicación y la fotografía, cuando corresponden, se obtienen durante el registro. La app no necesita seguir continuamente los desplazamientos del trabajador. La precisión del GPS depende del equipo, sus permisos y las condiciones de recepción. Si la ubicación es incorrecta, revisa los permisos y la señal antes de checar.</p>
@@ -165,6 +208,9 @@ header .nav>.btn{white-space:nowrap}
 </ol>
 <h3>Archivos en cuarentena</h3>
 <p>Un lote con problemas de identidad, integridad o continuidad puede requerir revisión. Consulta el motivo y las evidencias. Los lotes de equipos desconocidos, desvinculados o con inconsistencias pueden quedar retenidos. Cuando la aplicación permita resolverlos, utiliza el PIN del supervisor y sigue el procedimiento autorizado de aceptación o rechazo. Se conservan los antecedentes y la decisión correspondiente. No aceptes registros cuyo origen no puedas confirmar.</p>
+<h3 id="revision-activaciones">Revisión de activaciones de PIN</h3>
+<p>El supervisor recibe los eventos de activación al importar archivos de los equipos vinculados. Los eventos válidos se consolidan; las activaciones incompatibles o contradictorias quedan pendientes de revisión, sin decidir cuál es correcta solo por el orden de llegada. En caso de conflicto, verifica la identidad del trabajador y revisa las evidencias antes de autorizar la resolución. Distribuye después la configuración corregida a los equipos vinculados.</p>
+<p>Si cambias el checador autorizado o necesitas habilitar una nueva activación, aplica primero la actualización al equipo anterior y luego al nuevo. En un sistema sin conexión, los cambios no llegan instantáneamente a los demás dispositivos.</p>
 <h3>Importación interrumpida</h3>
 <p>Si el equipo se apaga o una importación no termina, abre de nuevo JornaClave y espera a que revise las operaciones pendientes. Usa <strong>Reanudar importación pendiente</strong> si aparece esa opción. Algunas operaciones pueden necesitar que selecciones nuevamente el archivo original. No inicies una restauración, eliminación de datos ni cambio de modalidad mientras exista una recuperación pendiente.</p>
 <p>Conserva el archivo original hasta confirmar que todos los registros, fotos y demás elementos se hayan incorporado correctamente. Si falta almacenamiento, libera espacio sin borrar los datos de JornaClave y vuelve a seguir el procedimiento indicado.</p>
@@ -197,7 +243,7 @@ header .nav>.btn{white-space:nowrap}
 <ol>
 <li>En el supervisor, abre <strong>Reportes</strong> y selecciona el período correspondiente.</li>
 <li>Selecciona el personal que deseas incluir. Comprueba que todos los dispositivos hayan enviado sus registros y revisa incidencias, correcciones y jornadas abiertas.</li>
-<li>En la actualización bilingüe, cuando sea necesario, selecciona el idioma disponible del reporte independientemente del idioma de la app. El paquete de inspección del perfil México conserva el español en la documentación para inspección.</li><li>Genera el documento y espera a que termine la preparación. Puedes guardar, compartir o imprimir mediante las opciones disponibles.</li>
+<li>Cuando sea necesario, selecciona el idioma disponible del reporte independientemente del idioma de la app. El paquete de inspección del perfil México conserva el español en la documentación para inspección.</li><li>Genera el documento y espera a que termine la preparación. Puedes guardar, compartir o imprimir mediante las opciones disponibles.</li>
 <li>Conserva el documento y los archivos originales vinculados con el período.</li>
 </ol>
 <div class="tabla-wrap"><table>
@@ -284,6 +330,10 @@ header .nav>.btn{white-space:nowrap}
 <li><strong>La compra no aparece:</strong> confirma que utilizas la cuenta de Google Play con la que contrataste, establece conexión y pulsa Restaurar suscripción. Si el pago está pendiente, espera la confirmación.</li>
 <li><strong>No se pueden generar reportes:</strong> comprueba primero que el plan siga vigente. Revisa fechas, disponibilidad de memoria y espacio, permisos de almacenamiento y que las importaciones necesarias ya hayan concluido.</li>
 <li><strong>No se puede importar un archivo:</strong> comprueba que corresponda al procedimiento correcto, que esté completo y que sea del negocio y equipo correspondientes.</li>
+<li><strong>No aparece Importación masiva:</strong> verifica que tengas la app actualizada, que el negocio esté configurado y que tu plan permita las altas.</li>
+<li><strong>La plantilla no coincide con mis horarios:</strong> termina de configurar el negocio, genera una plantilla nueva y revisa nuevamente los datos.</li>
+<li><strong>El PIN sigue pendiente:</strong> abre una sesión de activación vigente en el checador asignado, verifica que el horario esté completo y que el empleado no tenga una activación en revisión. En Campo, utiliza la vinculación autorizada de su celular.</li>
+<li><strong>El PIN nuevo no funciona en otro checador:</strong> confirma la recepción del evento por el supervisor y aplica la configuración actualizada en ese equipo. En el equipo que completó la activación, el PIN debe estar disponible de inmediato.</li>
 <li><strong>Importación pendiente o interrumpida:</strong> abre la app, permite la recuperación y sigue las opciones disponibles. Conserva el original y evita operaciones incompatibles mientras siga pendiente.</li>
 <li><strong>Archivo en cuarentena:</strong> revisa la causa y la evidencia antes de tomar una decisión autorizada.</li>
 <li><strong>PIN incorrecto o clave de vinculación vencida:</strong> después de 5 intentos incorrectos puede activarse el bloqueo correspondiente. Respeta el tiempo de espera indicado y utiliza las opciones de recuperación o genera una nueva credencial de vinculación.</li>
@@ -296,7 +346,7 @@ header .nav>.btn{white-space:nowrap}
 <h2 id="contacto">16. Contacto</h2>
 <ul>
 <li><strong>Sitio oficial:</strong> <a href="index.html">JornaClave Web</a></li>
-<li><strong>WhatsApp de soporte:</strong> <a href="https://wa.me/528131754656" target="_blank" rel="noopener">+52 81 3175 4656</a></li>
+<li><a class="btn" href="https://wa.me/528131754656" target="_blank" rel="noopener">Contáctanos por WhatsApp</a></li>
 <li><strong>Correo:</strong> <a href="mailto:jesusoscar76@gmail.com">jesusoscar76@gmail.com</a></li>
 <li><strong>Facebook:</strong> <a href="https://www.facebook.com/JornaClave" target="_blank" rel="noopener">JornaClave</a></li>
 <li><strong>Centro de ayuda:</strong> <a href="soporte.html">Soporte</a></li>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="img/favicon.png">
 <title>JornaClave · Easy, secure time tracking</title>
-<meta name="description" content="JornaClave: Android time and attendance tracking for businesses in Mexico and other countries. No continuous internet connection required, with PDF and Excel reports, encrypted backups and customizable schedules.">
+<meta name="description" content="JornaClave: Android time and attendance tracking for businesses in Mexico and other countries. No continuous internet connection required, with PDF and Excel reports, encrypted backups and customizable schedules and bulk employee import.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
 <style>
@@ -97,6 +97,13 @@ footer .l{display:flex;gap:22px;flex-wrap:wrap}
 footer a:hover{color:#fff}
 @media(max-width:900px){.hero .wrap,.asesoria{grid-template-columns:1fr}.tel{display:none}.pasos,.grid-f,.modos,.soporte .cards{grid-template-columns:1fr}.reglas{grid-template-columns:1fr 1fr}h1{font-size:40px}.links{display:none}.asesoria{padding:34px}}
 @media(max-width:380px){.nav .btn{font-size:12px;white-space:nowrap}.marca{font-size:18px}.nav{gap:8px}.nav .marca img{width:32px;height:32px}.wrap{padding:0 18px}.reglas{grid-template-columns:1fr}h2{font-size:30px}}
+
+.importacion-masiva{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:white;margin-top:18px;border:1px solid var(--borde);border-radius:18px;padding:28px}
+.importacion-masiva h3{font-size:clamp(20px,2.6vw,27px);line-height:1.25;margin:5px 0 10px}
+.importacion-masiva p{color:var(--gris);font-size:15px;max-width:760px}
+.importacion-masiva .etiqueta{color:var(--verde-osc);font-weight:700;font-size:13px}
+.importacion-masiva .disponibilidad{font-size:13px;margin-top:12px}
+@media(max-width:720px){.importacion-masiva{grid-template-columns:1fr;padding:24px;gap:16px}.importacion-masiva .btn{justify-self:start}}
 </style>
 <link rel="canonical" href="https://soyoskarsanchez.github.io/jornaclave-web/index-en.html"><link rel="alternate" hreflang="es" href="https://soyoskarsanchez.github.io/jornaclave-web/index.html"><link rel="alternate" hreflang="en" href="https://soyoskarsanchez.github.io/jornaclave-web/index-en.html"><link rel="alternate" hreflang="x-default" href="https://soyoskarsanchez.github.io/jornaclave-web/index.html"><style>
 .language-switch{display:inline-flex;align-items:center;gap:3px;flex:none;margin:0;border:1px solid #526473;border-radius:10px;padding:3px;color:#C9D3DA;font:700 12px/1.25 Inter,system-ui,sans-serif;white-space:nowrap}
@@ -144,7 +151,7 @@ header .nav>.btn{white-space:nowrap}
  <h2>It's this simple</h2>
  <p class="lead">Make use of compatible Android devices you already have. Records are stored on your business's devices and can be transferred to the supervisor whenever needed.</p>
  <div class="pasos">
-  <div class="paso"><div class="num">1</div><h3>Set up your team</h3><p>Set up your business, choose the right plan and add employees with their PINs and work schedules.</p></div>
+  <div class="paso"><div class="num">1</div><h3>Set up your team</h3><p>Set up your business, choose the right plan and add employees. You can also upload your Excel or CSV template and set up personal PINs afterward.</p></div>
   <div class="paso"><div class="num">2</div><h3>Your employees clock in and out</h3><p>With a PIN or QR badge on a fixed time clock, or from their linked phone when working in the field.</p></div>
   <div class="paso"><div class="num">3</div><h3>Get your reports</h3><p>Collect records and generate PDF and Excel reports to review schedules, attendance, attendance exceptions and hours worked.</p></div>
  </div>
@@ -168,6 +175,15 @@ header .nav>.btn{white-space:nowrap}
   <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path><circle cx="10" cy="7" r="4"></circle><path d="M21 21v-2a4 4 0 0 0-3-3.9"></path></svg></div><h3>No one needs to buy a phone</h3><p>Employees without a phone can clock in and out on a shared device, or have their attendance recorded by the supervisor or an authorized coworker.</p></div>
   <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg></div><h3>Reports and documentation</h3><p>PDF, Excel, hours worked and weekly timesheets. The Mexico profile includes an inspection ZIP package with CSV listings and original files.</p></div>
   <div class="f"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg></div><h3>No fingerprints for attendance and no ads</h3><p>Attendance is recorded using PIN or QR identification. The business manages photographs and permissions according to its settings.</p></div>
+ </div>
+ <div class="importacion-masiva" id="importacion-masiva">
+  <div>
+   <p class="etiqueta">Bulk employee import</p>
+   <h3>Set up your entire team without entering employees one by one</h3>
+   <p>Already have an employee list in Excel? Generate a template tailored to your business schedules and shifts, copy the required data and import the file. Keep your existing employee numbers or let JornaClave assign them. Review the data before saving and activate PINs in a supervised session, without distributing individual activation codes for the time clock.</p>
+   <p class="disponibilidad">For teams of up to 300 employees, subject to your plan capacity.</p>
+  </div>
+  <a class="btn btn-verde" href="manual-en.html#importacion-empleados">How to import employees</a>
  </div>
 </div></section>
 
@@ -205,7 +221,7 @@ header .nav>.btn{white-space:nowrap}
     <a class="btn btn-borde" href="https://wa.me/528131754656" target="_blank" rel="noopener">Contact us on WhatsApp</a>
     <a class="btn btn-borde" href="https://www.facebook.com/JornaClave" target="_blank" rel="noopener">Message us on Facebook</a>
    </div>
-   <p>WhatsApp: +52 81 3175 4656</p>
+   
   </div>
   <ul><li>Guidance on implementing JornaClave</li><li>Help choosing the right plan</li><li>Employee and time clock setup</li><li>By appointment in Monterrey and its metropolitan area</li></ul>
  </div>
@@ -226,6 +242,7 @@ header .nav>.btn{white-space:nowrap}
  <div class="faq" style="margin-top:40px">
   <details><summary>Do I need internet access?</summary><p>Not to record attendance. A connection is required when downloading the app, purchasing, restoring or verifying a subscription and using external services to transfer files. Records are stored locally.</p></details>
   <details><summary>Do I have to buy a time clock?</summary><p>You can use a compatible Android phone or tablet, including one you already own. Check device compatibility on Google Play.</p></details>
+  <details><summary>Do I need to enroll every employee separately?</summary><p>With bulk employee import, you can import an Excel or CSV file, review its contents and add employees within your plan capacity. On-site and Both employees set their PIN at the authorized time clock during a supervised session; Field employees set it during authorized phone linking. You can also export the employee directory.</p></details>
   <details><summary>Do my employees have to pay?</summary><p>The business purchases a subscription based on the required capacity. Linked employees and time clocks do not pay separately.</p></details>
   <details><summary>Can I try JornaClave for free?</summary><p>Google Play may offer a free 20-day trial to eligible new subscribers. Review the subscription terms and next billing date. If you cancel before the trial ends, Google Play applies the relevant cancellation terms. There is no permanent free plan.</p></details>
   <details><summary>What happens if my plan expires?</summary><p>Existing employees, time clocks and records are retained. Clocking in and out can continue. New enrollments, reactivations, and generating, exporting or printing administrative reports are blocked while you do not have an active entitlement. You can regain these features by purchasing or restoring a subscription.</p></details>
@@ -233,7 +250,7 @@ header .nav>.btn{white-space:nowrap}
   <details><summary>Can I use JornaClave outside Mexico?</summary><p>The International profile lets you configure weekly working hours and holidays without automatically applying Mexico-specific reference settings. Subscription and availability depend on Google Play in your country.</p></details>
   <details><summary>Do you track my employees?</summary><p>Location is obtained when an attendance punch is recorded, where required by the configured rules. JornaClave does not continuously track employees' movements.</p></details>
   <details><summary>What happens if I lose my phone?</summary><p>You can recover the information contained in an external encrypted backup using valid credentials to open it. Keep frequent copies off the phone. Records created after the last backup or not transferred may be missing from recovery.</p></details>
- <details><summary>Can I use JornaClave in English?</summary><p>The bilingual app update allows each device to use English or Spanish and lets you choose a report language without changing the regional profile of the business. Check Google Play for availability of the bilingual update in your country.</p></details></div>
+ <details><summary>Can I use JornaClave in English?</summary><p>JornaClave allows each device to use English or Spanish and lets you choose a report language without changing the regional profile of the business.</p></details></div>
 </div></section>
 
 <footer><div class="wrap">

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>User manual · JornaClave</title>
-<meta name="description" content="JornaClave user manual: time tracking, setup, transfers, reports, backups and subscriptions.">
+<meta name="description" content="JornaClave user manual: time tracking, setup, transfers, reports, backups and subscriptions, bulk employee import and PIN activation.">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
@@ -33,6 +33,9 @@ th{background:#F1F6F3;color:var(--navy);font-weight:700}
 footer{max-width:860px;margin:0 auto 40px;padding:0 20px;color:var(--gris);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}footer a{color:var(--gris)}
 @media(max-width:600px){nav{display:none}article{padding:24px 18px}h1{font-size:26px}}
 @media print{header,footer,.acciones,.indice{display:none}body{background:#fff}main{margin:0;max-width:none;padding:0}article{border:0;padding:0}a{color:inherit;text-decoration:none}h2,h3{break-after:avoid}tr{break-inside:avoid}.tabla-wrap{overflow:visible}table{font-size:11px}th,td{padding:5px}}
+
+h4{font-size:16px;margin:18px 0 6px;color:var(--navy)}
+@media print{h4{break-after:avoid}}
 </style>
 <link rel="canonical" href="https://soyoskarsanchez.github.io/jornaclave-web/manual-en.html"><link rel="alternate" hreflang="es" href="https://soyoskarsanchez.github.io/jornaclave-web/manual.html"><link rel="alternate" hreflang="en" href="https://soyoskarsanchez.github.io/jornaclave-web/manual-en.html"><link rel="alternate" hreflang="x-default" href="https://soyoskarsanchez.github.io/jornaclave-web/manual.html"><style>
 .language-switch{display:inline-flex;align-items:center;gap:3px;flex:none;margin:0;border:1px solid #526473;border-radius:10px;padding:3px;color:#C9D3DA;font:700 12px/1.25 Inter,system-ui,sans-serif;white-space:nowrap}
@@ -59,7 +62,7 @@ header .nav>.btn{white-space:nowrap}
 <ol class="indice-grid">
 <li><a href="#introduccion">1. Introduction and modes</a></li>
 <li><a href="#configuracion">2. Initial setup</a></li>
-<li><a href="#empleados">3. Employees</a></li>
+<li><a href="#empleados">3. Employees and bulk import</a></li>
 <li><a href="#supervisor">4. Supervisor mode</a></li>
 <li><a href="#checador">5. Fixed time clock and kiosk</a></li>
 <li><a href="#empleado">6. Employee mode and field work</a></li>
@@ -73,7 +76,7 @@ header .nav>.btn{white-space:nowrap}
 <li><a href="#seguridad">14. Security and privacy</a></li>
 <li><a href="#problemas">15. Troubleshooting</a></li>
 <li><a href="#contacto">16. Contact</a></li>
-</ol></div>
+</ol><p style="font-size:14px;margin:12px 0 0"><a href="#importacion-empleados">Bulk import</a> · <a href="#activacion-pin">Activate PINs</a> · <a href="#activacion-campo">Field employees</a></p></div>
 
 <h2 id="introduccion">1. Introduction and the three modes</h2>
 <p>JornaClave records clock-ins, clock-outs and meal breaks on compatible Android phones and tablets. Records are stored on the device and can be transferred between devices. A continuous internet connection is not required to clock in or out.</p>
@@ -97,13 +100,33 @@ header .nav>.btn{white-space:nowrap}
 <li>Enroll your employees and prepare the devices your business will use. Create a backup before starting operations and establish a routine of keeping external copies.</li>
 </ol>
 
-<h3>App language</h3><p>In the bilingual app update, the device language is detected automatically (English or Spanish), or you can choose a language manually in Settings. Each supervisor, time clock or employee device can use its own language. Changing the language does not change the business’s regional profile, time zone, schedules or stored records. Once installed, the language functions work offline. Check Google Play for availability of the bilingual update.</p><h2 id="empleados">3. Employees</h2>
+<h3>App language</h3><p>JornaClave detects the device language automatically (English or Spanish), or you can choose a language manually in Settings. Each supervisor, time clock or employee device can use its own language. Changing the language does not change the business’s regional profile, time zone, schedules or stored records. Once installed, the language functions work offline.</p><h2 id="empleados">3. Employees</h2>
 <ol>
-<li>Go to <strong>Employees → New employee</strong> and enter the requested details, including name, job title and a four-digit PIN.</li>
-<li>Choose the attendance mode: <strong>Fixed</strong>, <strong>Field</strong> or <strong>Both</strong>, depending on the employee's needs.</li>
+<li>Go to <strong>Employees → New employee</strong> and enter the requested details, including name, job title and employee number where applicable. The employee sets their personal four-digit PIN.</li>
+<li>Choose the attendance mode: <strong>On-site</strong>, <strong>Field</strong> or <strong>Both</strong>, depending on the employee's needs.</li>
 <li>Assign the business schedule, a fixed shift, a custom schedule, a scheduled rotation, an automatic rotation or no fixed schedule, as appropriate. Review rest periods and meal-break rules.</li>
 <li>Save the employee profile and, if applicable, generate the QR badge or link the employee's phone.</li>
 </ol>
+<h3 id="importacion-empleados">Bulk employee import from Excel or CSV</h3>
+<p>If your company already has an employee list, you can import it without entering everyone one by one. You can still enroll employees individually if you prefer.</p>
+<h4>Before generating the template</h4>
+<ol>
+<li>Complete your business settings: time zone, working hours, general schedule and shifts you will use, photo and GPS policies, and work sites where applicable.</li>
+<li>Check <strong>My plan</strong> to make sure you have active entitlement and sufficient capacity for the new employees.</li>
+<li>In <strong>Employees → Bulk import</strong>, follow the prompts for any incomplete settings. Prepare the time clocks that On-site and Both employees will use.</li>
+</ol>
+<h4>Download, complete and import</h4>
+<ol>
+<li>Choose how to handle employee numbers: keep your company's existing numbers, assign them automatically in alphabetical order, assign them in file order, or enter them manually. If keeping existing numbers, use text to preserve leading zeros and alphanumeric numbers (for example, <code>0001</code> or <code>NT-005</code>).</li>
+<li>Download the Excel template generated by the app. Its attendance mode and schedule options match your business. Use the instructions sheet and option lists; do not use another business's template without checking that the schedules match.</li>
+<li>Copy only the required data from your existing list into the template columns: employee number, full name, job title, attendance mode and schedule. Choose <strong>On-site</strong>, <strong>Field</strong> or <strong>Both</strong> for the attendance mode. Use the schedule options available in the template. Do not include PINs or passwords.</li>
+<li>Save the Excel file (<code>.xlsx</code>) or prepare a CSV with the corresponding fields. Select the file in Bulk import, review the column mapping when prompted and check the preview. Correct missing information, invalid schedules, duplicate numbers or matching records before confirming.</li>
+<li>Assign one authorized time clock to On-site and Both employees. You can assign it in batches using a linked fixed time clock or the supervisor's built-in time clock.</li>
+<li>Confirm the import. The app checks plan capacity again and validates the new enrollments. Review the result and avoid duplicate employees when importing again.</li>
+</ol>
+<p>New employees remain pending until they set their PIN. If you chose a custom schedule or scheduled rotation, complete the schedule in the employee profile before enabling the employee. Existing employees keep their information and PINs.</p>
+<p>In the employee directory you can filter by activation status, incomplete schedule or review status as available. To retain or share your employee list, export the directory as Excel or CSV; it contains no PINs or linking credentials. The directory export is not a substitute for a business backup and does not export the full attendance history.</p>
+<p>Continue to <a href="#activacion-pin">PIN activation at the time clock</a> for On-site and Both employees, or to <a href="#activacion-campo">linking Field employees</a>.</p>
 <h3>Schedules, location and photographs</h3>
 <p>A scheduled rotation is organized around assigned shifts; an automatic rotation identifies the applicable shift using the configured time margin. For overnight shifts, enable <strong>Clock-out is the next day</strong> when applicable. Configure meal-break duration, whether it counts as working time, whether recording it is mandatory and whether a photograph must be taken during the break.</p>
 <p>Location policies are <strong>Required in the field</strong>, <strong>Always required</strong> and <strong>Optional</strong>. Photo policies let you require no photo, require one every time, require one only in the field or leave the decision to the employee, with the additional option of requiring a meal-break photo. Configure these options for your operations and inform your staff.</p>
@@ -128,10 +151,22 @@ header .nav>.btn{white-space:nowrap}
 <li>On the supervisor device, prepare device linking under <strong>Fixed time clocks</strong>.</li>
 <li>On the shared phone or tablet, select <strong>Fixed time clock</strong> and complete linking using the encrypted file and corresponding key or the supported QR method.</li>
 <li>Check that authorized employees appear on the device and distribute any necessary updates.</li>
-<li>The employee selects <strong>CLOCK IN</strong>, <strong>CLOCK OUT</strong>, <strong>START MEAL BREAK</strong> or <strong>END MEAL BREAK</strong>as appropriate. They identify themselves using their PIN or QR badge and follow the on-screen instructions.</li>
+<li>The employee selects <strong>CLOCK IN</strong>, <strong>CLOCK OUT</strong>, <strong>START MEAL BREAK</strong> or <strong>END MEAL BREAK</strong> as appropriate. They identify themselves using their PIN or QR badge and follow the on-screen instructions.</li>
 <li>Confirm that the attendance punch was saved correctly. If a photo is required, allow camera access and complete the capture.</li>
 </ol>
 <p>Attendance punches are associated with the linked device and protected by cryptographic mechanisms. PIN-authorized administrative options can prepare transfers and, on supported devices, enable screen pinning in JornaClave.</p>
+<h3 id="activacion-pin">How to activate PINs for imported employees</h3>
+<p>An employee in On-site or Both mode must set their PIN at the time clock assigned by the supervisor. They do not need an email address, their own phone or an individual activation code to start using that time clock.</p>
+<ol>
+<li>Distribute the imported employees to the authorized time clock and open its administrative options. On the supervisor's built-in time clock, select <strong>Open time clock</strong>.</li>
+<li>Authenticate as supervisor with your six-digit PIN and select the option to activate employee PINs. Choose 30 minutes, 1 hour (default) or 2 hours, then start the session.</li>
+<li>Stay at the time clock and verify in person that each employee selects their own profile. The supervisor does not need to enter their PIN for every employee or know each employee's personal PIN.</li>
+<li>The employee selects the option to activate their PIN, searches for their name or employee number, and chooses and confirms their four-digit personal PIN. Once saved and confirmed, they can record an attendance punch immediately on that same device. Activation does not create a clock-in or clock-out by itself.</li>
+<li>Review the session's progress and end it when the last employee is done. If time expires or the app is closed and reopened, a new authorized session is required.</li>
+</ol>
+<blockquote><p>Do not leave an activation session open without in-person supervision: a name and employee number do not establish identity. This procedure cannot change an already active PIN. An employee with an incomplete schedule, under review or assigned to a different time clock must contact the supervisor.</p></blockquote>
+<p>In Both mode, activate the PIN at the authorized time clock first. The employee can then contact the supervisor to link their phone; they do not set a second independent PIN.</p>
+<p>When activation takes place on a separate fixed time clock, send its <code>.jornaclave</code> records file to the supervisor, import it and distribute updates using <strong>Update time clocks and phones</strong>. Activation is immediate on the device where it was completed, but other offline devices will not receive the PIN until the update is applied.</p>
 <blockquote><p>The time clock can continue recording attendance without internet access. Send records to the supervisor periodically and keep a copy until you confirm that they have been imported correctly. Do not erase or reset a device with records still waiting to be transferred.</p></blockquote>
 
 <h2 id="empleado">6. Employee mode and field work</h2>
@@ -142,6 +177,14 @@ header .nav>.btn{white-space:nowrap}
 <li>Record clock-ins, clock-outs and meal breaks. Review the confirmation and view your hours under <strong>My hours and send period</strong>.</li>
 <li>Prepare or share the period file so the supervisor can incorporate the attendance punches into the business's records.</li>
 </ol>
+<h3 id="activacion-campo">Activate imported Field employees</h3>
+<p>A Field employee sets their PIN during authorized phone linking. They do not need to visit a fixed time clock or enter a second activation code.</p>
+<ol>
+<li>The supervisor prepares individual linking or the encrypted batch package from Employees. Verify the identity of each worker before delivering their credentials. For batch linking, give each person only their own individual key and the batch key using an authorized, secure method.</li>
+<li>The employee opens JornaClave in Employee mode, imports the linking file and follows the instructions to open their credential. They choose and confirm their four-digit personal PIN.</li>
+<li>When linking and activation are completed successfully, they can record attendance according to the business's rules. Send the activation and records file to the supervisor to confirm and incorporate the data.</li>
+</ol>
+<p>The individual batch key protects each employee's credential; it is not their attendance PIN. Do not share one employee's individual key with coworkers.</p>
 <h3>Employees working away from the workplace</h3>
 <p>Field mode is intended for employees using their authorized personal device. If no active work sites are configured, available coordinates are recorded without an out-of-location alert. If active work sites are configured, an attendance punch outside the radius is flagged for review, without blocking it solely for being outside the location. The app can identify approximate location, last known location or indications of simulated location. Mandatory GPS that is unavailable or a simulated location may still generate alerts.</p>
 <p>If the supervisor enables <strong>Can clock in/out for coworkers</strong>, the authorized employee can record attendance for other employees using the app's identification procedure. This permission is granted individually.</p><p>Location and photographs, when applicable, are obtained at the time of the punch. The app does not need to continuously track the employee's movements. GPS accuracy depends on the device, its permissions and reception conditions. If the location is incorrect, check permissions and signal before recording attendance.</p>
@@ -165,6 +208,9 @@ header .nav>.btn{white-space:nowrap}
 </ol>
 <h3>Quarantined files</h3>
 <p>A batch with identity, integrity or continuity issues may require review. Check the reason and evidence. Batches from unknown or unlinked devices or those with inconsistencies may be held. When the app permits resolution, use the supervisor PIN and follow the authorized acceptance or rejection procedure. The history and decision are retained. Do not accept records whose origin you cannot confirm.</p>
+<h3 id="revision-activaciones">Review PIN activations</h3>
+<p>The supervisor receives activation events when importing files from linked devices. Valid events are consolidated; incompatible or conflicting activations are held for review, rather than deciding which is correct based solely on the order of arrival. If a conflict occurs, verify the employee's identity and review the evidence before authorizing its resolution. Then distribute the corrected configuration to linked devices.</p>
+<p>If you change the authorized time clock or need to enable a new activation, apply the update to the previous device first and then to the new one. In an offline system, changes do not reach other devices instantly.</p>
 <h3>Interrupted import</h3>
 <p>If the device shuts down or an import does not finish, reopen JornaClave and wait for it to review pending operations. Use <strong>Resume pending import</strong> if the option appears. Some operations may require selecting the original file again. Do not start a restore, data deletion or mode change while recovery is pending.</p>
 <p>Keep the original file until you have confirmed that all records, photographs and other items have been incorporated correctly. If storage is low, free up space without deleting JornaClave data and follow the indicated procedure again.</p>
@@ -197,7 +243,7 @@ header .nav>.btn{white-space:nowrap}
 <ol>
 <li>In Supervisor mode, open <strong>Reports</strong> and select the relevant period.</li>
 <li>Select the staff to include. Check that every device has sent its records and review attendance exceptions, corrections and open shifts.</li>
-<li>In the bilingual update, choose the available report language independently of the app language when needed. Mexico inspection packages retain Spanish for the official inspection documentation.</li><li>Generate the document and wait until preparation is complete. You can save, share or print using the available options.</li>
+<li>Choose the available report language independently of the app language when needed. Mexico inspection packages retain Spanish for the official inspection documentation.</li><li>Generate the document and wait until preparation is complete. You can save, share or print using the available options.</li>
 <li>Keep the document and the original files associated with the period.</li>
 </ol>
 <div class="tabla-wrap"><table>
@@ -284,6 +330,10 @@ header .nav>.btn{white-space:nowrap}
 <li><strong>The purchase is not showing:</strong> confirm you are using the Google Play account used for the purchase, connect to the internet and tap Restore subscription. If payment is pending, wait for confirmation.</li>
 <li><strong>Unable to generate reports:</strong> first check that the plan is active. Review dates, available memory and storage, storage permissions and whether required imports have completed.</li>
 <li><strong>Unable to import a file:</strong> check that it belongs to the correct procedure, is complete and comes from the relevant business and device.</li>
+<li><strong>Bulk import is not available:</strong> make sure the app is up to date, the business is configured and your plan permits new enrollments.</li>
+<li><strong>The template does not match my schedules:</strong> finish configuring the business, generate a new template and review the data again.</li>
+<li><strong>The PIN is still pending:</strong> open an active activation session on the assigned time clock, check that the work schedule is complete and that the employee's activation is not under review. For Field employees, use authorized phone linking.</li>
+<li><strong>The new PIN does not work on another time clock:</strong> confirm that the supervisor received the activation event and apply the updated configuration on that device. On the device that completed activation, the PIN should be available immediately.</li>
 <li><strong>Pending or interrupted import:</strong> open the app, allow recovery and follow available options. Keep the original and avoid incompatible operations while the import is pending.</li>
 <li><strong>File in quarantine:</strong> review the reason and evidence before making an authorized decision.</li>
 <li><strong>Incorrect PIN or expired linking credential:</strong> after 5 incorrect attempts, the relevant lockout may apply. Observe the indicated waiting period and use recovery options or generate a new linking credential.</li>
@@ -296,7 +346,7 @@ header .nav>.btn{white-space:nowrap}
 <h2 id="contacto">16. Contact</h2>
 <ul>
 <li><strong>Official website:</strong> <a href="index-en.html">JornaClave website</a></li>
-<li><strong>WhatsApp support:</strong> <a href="https://wa.me/528131754656" target="_blank" rel="noopener">+52 81 3175 4656</a></li>
+<li><a class="btn" href="https://wa.me/528131754656" target="_blank" rel="noopener">Contact us on WhatsApp</a></li>
 <li><strong>Email:</strong> <a href="mailto:jesusoscar76@gmail.com">jesusoscar76@gmail.com</a></li>
 <li><strong>Facebook:</strong> <a href="https://www.facebook.com/JornaClave" target="_blank" rel="noopener">JornaClave</a></li>
 <li><strong>Help center:</strong> <a href="soporte-en.html">Support</a></li>
